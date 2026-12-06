@@ -1,0 +1,44 @@
+{
+  "name": "tikdataapi",
+  "description": "Read-only public TikTok data for agents: profiles, videos, comments, replies, hashtags, sounds, playlists, reposts, related and trending videos, transcripts, live state, video, account, sound, live and hashtag search and follower lists.",
+  "owner": {
+    "name": "tikdataapi.com",
+    "email": "hello@tikdataapi.com",
+    "url": "https://tikdataapi.com"
+  },
+  "plugins": [
+    {
+      "name": "tikdataapi",
+      "source": "./plugins/tikdataapi",
+      "displayName": "tikdataapi",
+      "description": "Read public TikTok data: profiles, the videos of an account, its reposts, playlists, followers and following, whether it is live, videos, transcripts, related and trending videos, comments, replies, hashtags, sounds and their videos, and video, account, sound, live and hashtag search. Hosted MCP server, OAuth sign-in, pay per result. No TikTok login, so no liked videos.",
+      "version": "0.1.0",
+      "category": "data",
+      "license": "MIT",
+      "homepage": "https://tikdataapi.com/docs/mcp",
+      "repository": "https://github.com/tikdataapi/tikdataapi",
+      "author": {
+        "name": "tikdataapi.com",
+        "email": "hello@tikdataapi.com",
+        "url": "https://tikdataapi.com"
+      },
+      "keywords": [
+        "tiktok",
+        "social",
+        "videos",
+        "comments",
+        "hashtags",
+        "search",
+        "followers",
+        "music",
+        "playlists",
+        "trending",
+        "live",
+        "transcripts",
+        "mcp",
+        "research",
+        "read-only"
+      ]
+    }
+  ]
+}

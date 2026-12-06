@@ -1,0 +1,37 @@
+[tool.poetry]
+name = "tikdataapi"
+version = "0.1.0"
+description = "Python client for the tikdataapi.com API: read-only public TikTok profiles, videos, comments, hashtags, sounds, playlists, reposts, related and trending videos, transcripts, live state, video, account, sound, live and hashtag search and follower lists."
+authors = []
+license = "MIT"
+readme = "README.md"
+homepage = "https://tikdataapi.com/docs/sdks"
+repository = "https://github.com/tikdataapi/tikdataapi"
+documentation = "https://tikdataapi.com/docs"
+keywords = ["tiktok", "tiktok-api", "api", "videos", "comments", "hashtags", "sdk", "tikdataapi", "research", "mcp", "agent", "llm"]
+packages = [
+    { include = "tikdataapi" },
+]
+include = ["tikdataapi/py.typed"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+httpx = ">=0.23.1,<0.29.0"
+attrs = ">=22.2.0"
+
+[tool.poetry.urls]
+Homepage = "https://tikdataapi.com"
+Documentation = "https://tikdataapi.com/docs"
+"API reference" = "https://tikdataapi.com/reference"
+"Source code" = "https://github.com/tikdataapi/tikdataapi"
+"Issue tracker" = "https://github.com/tikdataapi/tikdataapi/issues"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["F", "I", "UP"]

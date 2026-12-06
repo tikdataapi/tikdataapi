@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tikdataapi": {
+      "url": "https://api.tikdataapi.com/mcp"
+    }
+  }
+}

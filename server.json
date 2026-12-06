@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tikdataapi/tikdataapi",
+  "title": "tikdataapi: TikTok data",
+  "description": "Read-only public TikTok data: profiles, videos, comments, replies, hashtags. Pay per result.",
+  "version": "0.1.0",
+  "websiteUrl": "https://tikdataapi.com/docs/mcp",
+  "icons": [
+    {
+      "src": "https://tikdataapi.com/apple-icon",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    },
+    {
+      "src": "https://tikdataapi.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.tikdataapi.com/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/tikdataapi/tikdataapi",
+    "source": "github"
+  }
+}
