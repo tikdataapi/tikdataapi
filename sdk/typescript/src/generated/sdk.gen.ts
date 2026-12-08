@@ -238,7 +238,8 @@ export const getVideos = <ThrowOnError extends boolean = false>(options: Options
  * and a call starts no new read after 8 seconds. The `next_cursor` then continues with no gap.
  * Also `GET /v1/videos/comments/batch?ids=1,2&count=20`.
  * When the balance covers only part of the list, the tail comes back as `no_credits` and is not fetched.
- * The limit counts `count` comments for each video.
+ * The limit counts `count` comments for each video, at 2x with `fresh=true`: a later page can have a
+ * cached copy, and that page costs 2x.
  *
  */
 export const getVideosComments = <ThrowOnError extends boolean = false>(options: Options<GetVideosCommentsData, ThrowOnError>): RequestResult<GetVideosCommentsResponses, GetVideosCommentsErrors, ThrowOnError> => (options.client ?? client).post<GetVideosCommentsResponses, GetVideosCommentsErrors, ThrowOnError>({

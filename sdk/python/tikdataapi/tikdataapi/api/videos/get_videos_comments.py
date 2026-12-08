@@ -114,7 +114,8 @@ def sync_detailed(
     Also `GET /v1/videos/comments/batch?ids=1,2&count=20`.
     When the balance covers only part of the list, the tail comes back as `no_credits` and is not
     fetched.
-    The limit counts `count` comments for each video.
+    The limit counts `count` comments for each video, at 2x with `fresh=true`: a later page can have a
+    cached copy, and that page costs 2x.
 
     Args:
         fresh (bool | Unset):  Default: False.
@@ -161,7 +162,8 @@ def sync(
     Also `GET /v1/videos/comments/batch?ids=1,2&count=20`.
     When the balance covers only part of the list, the tail comes back as `no_credits` and is not
     fetched.
-    The limit counts `count` comments for each video.
+    The limit counts `count` comments for each video, at 2x with `fresh=true`: a later page can have a
+    cached copy, and that page costs 2x.
 
     Args:
         fresh (bool | Unset):  Default: False.
@@ -203,7 +205,8 @@ async def asyncio_detailed(
     Also `GET /v1/videos/comments/batch?ids=1,2&count=20`.
     When the balance covers only part of the list, the tail comes back as `no_credits` and is not
     fetched.
-    The limit counts `count` comments for each video.
+    The limit counts `count` comments for each video, at 2x with `fresh=true`: a later page can have a
+    cached copy, and that page costs 2x.
 
     Args:
         fresh (bool | Unset):  Default: False.
@@ -248,7 +251,8 @@ async def asyncio(
     Also `GET /v1/videos/comments/batch?ids=1,2&count=20`.
     When the balance covers only part of the list, the tail comes back as `no_credits` and is not
     fetched.
-    The limit counts `count` comments for each video.
+    The limit counts `count` comments for each video, at 2x with `fresh=true`: a later page can have a
+    cached copy, and that page costs 2x.
 
     Args:
         fresh (bool | Unset):  Default: False.
