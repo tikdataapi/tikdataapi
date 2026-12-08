@@ -94,7 +94,7 @@ components:
       in: header
       name: x-api-key
       description: |
-        Your key from https://tikdataapi.com/dashboard. Grants the `read` scope and nothing else.
+        Your key from https://tikdataapi.com/dashboard grants the `read` scope and nothing else.
     OAuth2:
       type: oauth2
       description: |
