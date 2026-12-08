@@ -17,6 +17,7 @@ from .get_me_response_200 import GetMeResponse200
 from .get_users_body import GetUsersBody
 from .get_users_videos_body import GetUsersVideosBody
 from .get_videos_body import GetVideosBody
+from .get_videos_comments_body import GetVideosCommentsBody
 from .hashtag import Hashtag
 from .hashtag_response import HashtagResponse
 from .hashtag_summary import HashtagSummary
@@ -53,6 +54,8 @@ from .user_videos import UserVideos
 from .user_videos_batch import UserVideosBatch
 from .video import Video
 from .video_batch import VideoBatch
+from .video_comments import VideoComments
+from .video_comments_batch import VideoCommentsBatch
 from .video_page import VideoPage
 from .video_response import VideoResponse
 from .video_type import VideoType
@@ -75,6 +78,7 @@ __all__ = (
     "GetUsersBody",
     "GetUsersVideosBody",
     "GetVideosBody",
+    "GetVideosCommentsBody",
     "Hashtag",
     "HashtagResponse",
     "HashtagSummary",
@@ -111,6 +115,8 @@ __all__ = (
     "UserVideosBatch",
     "Video",
     "VideoBatch",
+    "VideoComments",
+    "VideoCommentsBatch",
     "VideoPage",
     "VideoResponse",
     "VideoType",

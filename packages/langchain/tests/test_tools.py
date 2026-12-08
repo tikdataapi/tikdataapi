@@ -27,6 +27,7 @@ from langchain_tikdataapi import (
     GetUserVideos,
     GetVideo,
     GetVideos,
+    GetVideosComments,
     GetVideoTranscript,
     SearchHashtags,
     SearchLive,
@@ -53,6 +54,7 @@ MCP_TOOLS = {
     "get_user_following",
     "get_video",
     "get_videos",
+    "get_videos_comments",
     "get_comments",
     "get_comment_replies",
     "get_hashtag",
@@ -423,6 +425,35 @@ def test_video_and_videos_batch():
 
 
 @respx.mock
+def test_videos_comments_batch_sends_ids_and_count():
+    route = respx.get(f"{BASE}/v1/videos/comments/batch").mock(
+        return_value=httpx.Response(200, json={"data": [], "credits_charged": 0})
+    )
+    GetVideosComments(client=client()).invoke({"ids": [VIDEO, " 7106594312292453676 "], "count": 5})
+    params = route.calls.last.request.url.params
+    assert params["ids"] == f"{VIDEO},7106594312292453676"
+    assert params["count"] == "5"
+    with pytest.raises(Exception):
+        GetVideosComments(client=client()).invoke({"ids": [VIDEO], "count": 51})
+    with pytest.raises(Exception):
+        GetVideosComments(client=client()).invoke({"ids": [str(i) for i in range(21)]})
+    with pytest.raises(ValueError, match="at most 20"):
+        GetVideosComments(client=client())._call(ids=[str(i) for i in range(21)])
+    with pytest.raises(ValueError, match="1 to 50"):
+        GetVideosComments(client=client())._call(ids=[VIDEO], count=0)
+    with pytest.raises(ValueError, match="numeric id"):
+        GetVideosComments(client=client())._call(ids=[VIDEO, "abc"])
+    assert route.call_count == 1
+    # max_results caps the comments for each video, also when count is left out.
+    GetVideosComments(client=client(max_results=2)).invoke({"ids": [VIDEO], "count": 10})
+    assert route.calls.last.request.url.params["count"] == "2"
+    GetVideosComments(client=client(max_results=2)).invoke({"ids": [VIDEO]})
+    assert route.calls.last.request.url.params["count"] == "2"
+    GetVideosComments(client=client(max_results=50)).invoke({"ids": [VIDEO]})
+    assert route.calls.last.request.url.params["count"] == "20"
+
+
+@respx.mock
 def test_replies_read_the_route_of_the_comment_under_its_video():
     route = respx.get(f"{BASE}/v1/videos/{VIDEO}/comments/{COMMENT}/replies").mock(
         return_value=httpx.Response(200, json={"data": [{"reply_to_id": COMMENT}]})
@@ -511,8 +542,8 @@ async def test_the_async_path_calls_the_same_url():
 def test_the_toolkit_offers_every_tool_once():
     tools = TikdataapiToolkit.from_api_key("tt_live_test").get_tools()
     names = [t.name for t in tools]
-    assert len(names) == 27
-    assert len(set(names)) == 27
+    assert len(names) == 28
+    assert len(set(names)) == 28
     assert "tiktok_get_user_videos" in names
 
 

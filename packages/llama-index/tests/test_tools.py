@@ -21,6 +21,7 @@ MCP_TOOLS = {
     "get_user_following",
     "get_video",
     "get_videos",
+    "get_videos_comments",
     "get_comments",
     "get_comment_replies",
     "get_hashtag",
@@ -59,7 +60,7 @@ def test_every_named_function_exists():
 
 def test_the_tools_are_the_mcp_tools_with_the_same_names():
     tools = spec().to_tool_list()
-    assert len(tools) == 27
+    assert len(tools) == 28
     assert {t.metadata.name for t in tools} == MCP_TOOLS == set(TikdataapiToolSpec.spec_functions)
 
 
@@ -341,6 +342,29 @@ def test_video_and_videos_batch():
     assert one.called
     spec().get_videos([VIDEO, "7106594312292453676"])
     assert many.calls.last.request.url.params["ids"] == f"{VIDEO},7106594312292453676"
+
+
+@respx.mock
+def test_videos_comments_batch_sends_ids_and_count():
+    route = respx.get(f"{BASE}/v1/videos/comments/batch").mock(return_value=httpx.Response(200, json={"data": []}))
+    spec().get_videos_comments(ids=[VIDEO, " 7106594312292453676 "], count=5)
+    params = route.calls.last.request.url.params
+    assert params["ids"] == f"{VIDEO},7106594312292453676"
+    assert params["count"] == "5"
+    s = spec()
+    assert s.get_videos_comments(ids=[])["error"]["code"] == "bad_request"
+    assert s.get_videos_comments(ids=[VIDEO], count=51)["error"]["code"] == "bad_request"
+    assert s.get_videos_comments(ids=[VIDEO], count=0)["error"]["code"] == "bad_request"
+    assert s.get_videos_comments(ids=[str(i) for i in range(21)])["error"]["code"] == "bad_request"
+    assert s.get_videos_comments(ids=[VIDEO, "abc"])["error"]["code"] == "bad_request"
+    assert route.call_count == 1
+    # max_results caps the comments for each video, also when count is left out.
+    spec(max_results=2).get_videos_comments(ids=[VIDEO], count=10)
+    assert route.calls.last.request.url.params["count"] == "2"
+    spec(max_results=2).get_videos_comments(ids=[VIDEO])
+    assert route.calls.last.request.url.params["count"] == "2"
+    spec(max_results=50).get_videos_comments(ids=[VIDEO])
+    assert route.calls.last.request.url.params["count"] == "20"
 
 
 @respx.mock

@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
-import type { CreateCheckoutData, CreateCheckoutErrors, CreateCheckoutResponses, GetCommentRepliesData, GetCommentRepliesErrors, GetCommentRepliesResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetHashtagData, GetHashtagErrors, GetHashtagResponses, GetHashtagVideosData, GetHashtagVideosErrors, GetHashtagVideosResponses, GetMeData, GetMeErrors, GetMeResponses, GetMusicData, GetMusicErrors, GetMusicResponses, GetMusicVideosData, GetMusicVideosErrors, GetMusicVideosResponses, GetPlaylistVideosData, GetPlaylistVideosErrors, GetPlaylistVideosResponses, GetRelatedVideosData, GetRelatedVideosErrors, GetRelatedVideosResponses, GetTrendingVideosData, GetTrendingVideosErrors, GetTrendingVideosResponses, GetUserData, GetUserErrors, GetUserFollowersData, GetUserFollowersErrors, GetUserFollowersResponses, GetUserFollowingData, GetUserFollowingErrors, GetUserFollowingResponses, GetUserLiveData, GetUserLiveErrors, GetUserLiveResponses, GetUserPlaylistsData, GetUserPlaylistsErrors, GetUserPlaylistsResponses, GetUserRepostsData, GetUserRepostsErrors, GetUserRepostsResponses, GetUserResponses, GetUsersData, GetUsersErrors, GetUsersResponses, GetUsersVideosData, GetUsersVideosErrors, GetUsersVideosResponses, GetUserVideosData, GetUserVideosErrors, GetUserVideosResponses, GetVideoData, GetVideoErrors, GetVideoResponses, GetVideosData, GetVideosErrors, GetVideosResponses, GetVideoTranscriptData, GetVideoTranscriptErrors, GetVideoTranscriptResponses, ListPacksData, ListPacksErrors, ListPacksResponses, SearchHashtagsData, SearchHashtagsErrors, SearchHashtagsResponses, SearchLiveData, SearchLiveErrors, SearchLiveResponses, SearchMusicData, SearchMusicErrors, SearchMusicResponses, SearchUsersData, SearchUsersErrors, SearchUsersResponses, SearchVideosData, SearchVideosErrors, SearchVideosResponses } from './types.gen.js';
+import type { CreateCheckoutData, CreateCheckoutErrors, CreateCheckoutResponses, GetCommentRepliesData, GetCommentRepliesErrors, GetCommentRepliesResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetHashtagData, GetHashtagErrors, GetHashtagResponses, GetHashtagVideosData, GetHashtagVideosErrors, GetHashtagVideosResponses, GetMeData, GetMeErrors, GetMeResponses, GetMusicData, GetMusicErrors, GetMusicResponses, GetMusicVideosData, GetMusicVideosErrors, GetMusicVideosResponses, GetPlaylistVideosData, GetPlaylistVideosErrors, GetPlaylistVideosResponses, GetRelatedVideosData, GetRelatedVideosErrors, GetRelatedVideosResponses, GetTrendingVideosData, GetTrendingVideosErrors, GetTrendingVideosResponses, GetUserData, GetUserErrors, GetUserFollowersData, GetUserFollowersErrors, GetUserFollowersResponses, GetUserFollowingData, GetUserFollowingErrors, GetUserFollowingResponses, GetUserLiveData, GetUserLiveErrors, GetUserLiveResponses, GetUserPlaylistsData, GetUserPlaylistsErrors, GetUserPlaylistsResponses, GetUserRepostsData, GetUserRepostsErrors, GetUserRepostsResponses, GetUserResponses, GetUsersData, GetUsersErrors, GetUsersResponses, GetUsersVideosData, GetUsersVideosErrors, GetUsersVideosResponses, GetUserVideosData, GetUserVideosErrors, GetUserVideosResponses, GetVideoData, GetVideoErrors, GetVideoResponses, GetVideosCommentsData, GetVideosCommentsErrors, GetVideosCommentsResponses, GetVideosData, GetVideosErrors, GetVideosResponses, GetVideoTranscriptData, GetVideoTranscriptErrors, GetVideoTranscriptResponses, ListPacksData, ListPacksErrors, ListPacksResponses, SearchHashtagsData, SearchHashtagsErrors, SearchHashtagsResponses, SearchLiveData, SearchLiveErrors, SearchLiveResponses, SearchMusicData, SearchMusicErrors, SearchMusicResponses, SearchUsersData, SearchUsersErrors, SearchUsersResponses, SearchVideosData, SearchVideosErrors, SearchVideosResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -219,6 +219,31 @@ export const getUserLive = <ThrowOnError extends boolean = false>(options: Optio
 export const getVideos = <ThrowOnError extends boolean = false>(options: Options<GetVideosData, ThrowOnError>): RequestResult<GetVideosResponses, GetVideosErrors, ThrowOnError> => (options.client ?? client).post<GetVideosResponses, GetVideosErrors, ThrowOnError>({
     security: [{ name: 'x-api-key', type: 'apiKey' }, { scheme: 'bearer', type: 'http' }],
     url: '/v1/videos/batch',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Comments of many videos, batch
+ *
+ * The comments of up to 20 videos in one call, by video id: `count` comments for each video (1 to 50,
+ * default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 1 credit per comment returned.
+ * A video with no comments, or with comments turned off, is an entry with an empty `comments` list and
+ * costs nothing. A video that could not be read is in `errors` and costs nothing. Duplicates are folded.
+ * Results in input order. The `next_cursor` of an entry continues that list on `/v1/videos/{id}/comments`.
+ * An entry can have fewer than `count` comments and a `next_cursor`: TikTok gives 20 comments a page,
+ * and a call starts no new read after 8 seconds. The `next_cursor` then continues with no gap.
+ * Also `GET /v1/videos/comments/batch?ids=1,2&count=20`.
+ * When the balance covers only part of the list, the tail comes back as `no_credits` and is not fetched.
+ * The limit counts `count` comments for each video.
+ *
+ */
+export const getVideosComments = <ThrowOnError extends boolean = false>(options: Options<GetVideosCommentsData, ThrowOnError>): RequestResult<GetVideosCommentsResponses, GetVideosCommentsErrors, ThrowOnError> => (options.client ?? client).post<GetVideosCommentsResponses, GetVideosCommentsErrors, ThrowOnError>({
+    security: [{ name: 'x-api-key', type: 'apiKey' }, { scheme: 'bearer', type: 'http' }],
+    url: '/v1/videos/comments/batch',
     ...options,
     headers: {
         'Content-Type': 'application/json',

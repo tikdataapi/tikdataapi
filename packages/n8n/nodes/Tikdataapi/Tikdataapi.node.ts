@@ -157,6 +157,26 @@ export class Tikdataapi implements INodeType {
 				displayOptions: { show: { resource: ['video'], operation: ['getVideos'] } },
 			},
 			{
+				displayName: 'Video IDs',
+				name: 'videoIds',
+				type: 'string',
+				required: true,
+				default: '',
+				placeholder: '7106594312292453675,7106594312292453676',
+				description: 'Video IDs, comma separated. At most 20 in one request.',
+				displayOptions: { show: { resource: ['video'], operation: ['getVideosComments'] } },
+			},
+			{
+				displayName: 'Comments per Video',
+				name: 'perVideo',
+				type: 'number',
+				typeOptions: { minValue: 1, maxValue: 50 },
+				default: 20,
+				description:
+					'How many comments to get for each video, 1 to 50. Pinned comments come first. To read more of one video, give its next_cursor to Get Comments.',
+				displayOptions: { show: { resource: ['video'], operation: ['getVideosComments'] } },
+			},
+			{
 				displayName: 'Comment ID',
 				name: 'commentId',
 				type: 'string',
@@ -321,6 +341,10 @@ export class Tikdataapi implements INodeType {
 							: undefined,
 					videoId: this.getNodeParameter('videoId', i, '') as string,
 					videoIds: this.getNodeParameter('videoIds', i, '') as string,
+					perVideo:
+						operation === 'getVideosComments'
+							? (this.getNodeParameter('perVideo', i, 20) as number)
+							: undefined,
 					commentId: this.getNodeParameter('commentId', i, '') as string,
 					hashtag: this.getNodeParameter('hashtag', i, '') as string,
 					musicId: this.getNodeParameter('musicId', i, '') as string,

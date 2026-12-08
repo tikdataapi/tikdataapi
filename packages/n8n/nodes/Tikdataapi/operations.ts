@@ -50,6 +50,8 @@ export interface Params {
 	videoId?: string;
 	/** Video ids, comma separated. */
 	videoIds?: string;
+	/** Comments for each video in the comments batch. */
+	perVideo?: number;
 	commentId?: string;
 	hashtag?: string;
 	/** The numeric id of a sound. */
@@ -270,6 +272,18 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			paged: true,
 			collection: 'data',
 			credits: '1 credit per comment. A video with comments turned off gives an empty list, free.',
+		},
+		{
+			name: 'getVideosComments',
+			displayName: 'Get Comments of Many',
+			description:
+				'Get the comments of up to 20 videos in one request, by video id, one item per video: pinned first, then the most relevant',
+			action: 'Get the comments of many videos',
+			path: () => '/v1/videos/comments/batch',
+			query: (p) => ({ ids: cleanList(p.videoIds ?? '', false), count: p.perVideo }),
+			collection: 'data',
+			credits:
+				'1 credit per comment. A video with no comments, or with comments turned off, costs nothing.',
 		},
 		{
 			name: 'getCommentReplies',

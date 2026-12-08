@@ -59,6 +59,7 @@ same reads.
 | Get Trending | `get_trending_videos` | The explore feed of a logged-out visitor: one read of up to 50, no next page | 1 per video |
 | Get Transcript | `get_video_transcript` | The transcript of a video from its subtitles: timed segments and text; optional **Language** | 1 |
 | Get Comments | `get_comments` | The comments of a video: pinned first, then the most relevant | 1 per comment |
+| Get Comments of Many | `get_videos_comments` | 1 to 50 comments of each of up to 20 videos in one request; one item per video | 1 per comment |
 | Get Comment Replies | `get_comment_replies` | The replies to one comment, oldest first | 1 per reply |
 
 **Hashtag**

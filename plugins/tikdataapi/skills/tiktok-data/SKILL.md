@@ -23,7 +23,7 @@ Each call spends credits from the user's balance. Read the two rules below befor
 | Whether an account is live now: room id, title, viewers now, start time | `get_user_live` |
 | A video: caption, author, sound, hashtags, mentions, counts of plays, likes, comments, shares and saves | `get_video`, `get_videos` |
 | The transcript of a video, from its subtitles: timed segments and the whole text | `get_video_transcript` |
-| The comments of a video, and the replies to one comment | `get_comments`, `get_comment_replies` |
+| The comments of a video, and the replies to one comment | `get_comments`, `get_videos_comments`, `get_comment_replies` |
 | A hashtag and the counts of its videos and views, and its videos | `get_hashtag`, `get_hashtag_videos` |
 | A sound (music) by id: title, author, album, the number of videos that use it (rounded), and those videos | `get_music`, `get_music_videos` |
 | The videos TikTok shows next to a video ("You may like"): one page of up to 16 | `get_related_videos` |
@@ -89,16 +89,18 @@ follows. If a list ends early or comes back empty, say so; do not guess the rest
 
 `get_users` takes up to 100 usernames and `get_videos` up to 100 video ids, each in one request.
 `get_users_videos` takes up to 20 accounts and gives the newest `count` videos of each (default 3,
-at most 16). Ten single reads cost the same credits as one batch of ten but take ten round trips
-and ten rate-limit slots.
+at most 16). `get_videos_comments` takes up to 20 video ids and gives the first `count` comments of
+each (default 20, at most 50). Ten single reads cost the same credits as one batch of ten but take
+ten round trips and ten rate-limit slots.
 
 ```
 get_users(usernames=["tiktok", "nba", "espn"])                  # one call
 get_videos(ids=["7106594312292453675", "7106594312292453676"])  # one call
 get_users_videos(users=["tiktok", "nba"], count=3)              # newest 3 videos of each, one call
+get_videos_comments(ids=["7106594312292453675", "7106594312292453676"], count=20)  # comments of each, one call
 ```
 
-Reach for a single `get_user`, `get_video` or `get_user_videos` only when there is genuinely one
+Reach for a single `get_user`, `get_video`, `get_user_videos` or `get_comments` only when there is genuinely one
 subject.
 
 ## Rule 2: ask for what you need
@@ -106,7 +108,7 @@ subject.
 `count` decides the bill. The defaults: `search_users` and `search_hashtags` 10, `search_videos`,
 `search_music` and `search_live` 12, `get_user_videos`,
 `get_user_reposts`, `get_related_videos` and `get_trending_videos` 16, `get_comments`,
-`get_comment_replies` and `get_user_playlists` 20, `get_hashtag_videos`, `get_music_videos`,
+`get_videos_comments` (for each video), `get_comment_replies` and `get_user_playlists` 20, `get_hashtag_videos`, `get_music_videos`,
 `get_playlist_videos`, `get_user_followers` and `get_user_following` 30; the most is 50 (16 for
 `get_related_videos`, 30 for `search_hashtags`). A follower list can be very long: never page through a whole one unless the
 user asked for it and `get_balance` says the budget covers it. Start small and page with
@@ -127,7 +129,7 @@ unless the data must be seconds old — a cached read costs half.
 | `search_hashtags` | 1 credit per hashtag |
 | `get_user_live` | 1 credit, live or not |
 | `get_video_transcript` | 1 credit |
-| `get_comments`, `get_comment_replies` | 1 credit per comment or reply |
+| `get_comments`, `get_videos_comments`, `get_comment_replies` | 1 credit per comment or reply |
 | `get_hashtag`, `get_music` | 1 credit |
 | `get_balance` | free |
 
@@ -148,6 +150,7 @@ cost.
 | Who follows this account? Whom does it follow? | `get_user_followers`, `get_user_following` — the counts in these entries may be rounded; `get_user` gives the exact ones |
 | How did this video do? | `get_video`, or `get_videos` for several |
 | What do people say about this video? | `get_comments` |
+| What do people say about these videos? | `get_videos_comments`, then `get_comments` with the `next_cursor` of a video for more |
 | What is the conversation under one comment? | `get_comment_replies` with the video id and the comment id |
 | How big is this hashtag? | `get_hashtag` |
 | Which videos carry this hashtag? | `get_hashtag_videos` — popular ones first, not the newest |

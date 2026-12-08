@@ -146,7 +146,7 @@ if isinstance(tags, HashtagSummaryPage):
 Modules: `api.users` (`get_user`, `get_users`, `get_user_videos`, `get_users_videos`, `get_user_followers`,
 `get_user_following`, `get_user_reposts`, `get_user_playlists`, `get_user_live`), `api.videos` (`get_video`,
 `get_videos`, `get_related_videos`, `get_trending_videos`, `get_video_transcript`, `get_comments`,
-`get_comment_replies`), `api.hashtags` (`get_hashtag`, `get_hashtag_videos`), `api.music` (`get_music`,
+`get_videos_comments`, `get_comment_replies`), `api.hashtags` (`get_hashtag`, `get_hashtag_videos`), `api.music` (`get_music`,
 `get_music_videos`), `api.playlists` (`get_playlist_videos`), `api.search` (`search_videos`, `search_users`,
 `search_music`, `search_live`, `search_hashtags`), `api.account` (`get_me`) and
 `api.billing` (`list_packs`, `create_checkout`).

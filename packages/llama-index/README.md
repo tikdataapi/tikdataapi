@@ -69,6 +69,7 @@ The names are the names of the tools of the hosted MCP server.
 | `get_trending_videos` | The explore feed of a logged-out visitor: up to 50, no cursor | 1 per video |
 | `get_video_transcript` | The transcript of a video from its subtitles: timed segments and text | 1 |
 | `get_comments` | The comments of a video: pinned first, then the most relevant | 1 per comment |
+| `get_videos_comments` | 1 to 50 comments of each of up to 20 videos in one call | 1 per comment |
 | `get_comment_replies` | The replies to one comment, oldest first | 1 per reply |
 | `get_hashtag` | One hashtag with its counts of videos and views | 1 |
 | `get_hashtag_videos` | The videos of a hashtag, in the order of the hashtag page | 1 per video |
@@ -96,6 +97,9 @@ of a sound is rounded by TikTok. `get_related_videos` and `get_trending_videos` 
 `get_user_live` costs 1 credit whether the account is live or not; when it is not, `live` is false and the
 room fields are absent. `get_video_transcript` takes an optional `lang` (`eng-US` or `eng`); a video with no
 subtitles is a `not_found` with reason `unavailable`, free.
+`get_videos_comments` gives one entry per video, in input order. A video with no comments is an empty list,
+free; a video that could not be read is listed in `errors`, free. To read more of one video, pass the
+`next_cursor` of its entry as `cursor` to `get_comments`.
 `search_hashtags` reads about 24 videos of the general search and ranks their hashtags by `result_videos`
 (how many of those videos use the hashtag), then `result_plays` (the sum of their plays). These counts are of
 those videos only, not the totals of TikTok: `get_hashtag` gives those. `count` is 1 to 30, default 10, and
@@ -105,8 +109,8 @@ account or a hidden following list.
 
 ## Spending guards
 
-`max_results` caps the page size of every paging tool, and the videos for each account in
-`get_users_videos`:
+`max_results` caps the page size of every paging tool, the videos for each account in `get_users_videos`
+and the comments for each video in `get_videos_comments`:
 
 ```python
 tool_spec = TikdataapiToolSpec(max_results=25)

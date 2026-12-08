@@ -26,7 +26,8 @@ info:
     of a live room.
 
     Batch reads: `/v1/users/batch` and `/v1/videos/batch` take up to 100 usernames or video ids per call.
-    `/v1/users/videos/batch` gives the newest videos of up to 20 accounts per call.
+    `/v1/users/videos/batch` gives the newest videos of up to 20 accounts per call, and
+    `/v1/videos/comments/batch` the comments of up to 20 videos per call.
     MCP: the same data is served to agents at `https://api.tikdataapi.com/mcp` (Streamable HTTP, same key).
     Docs for agents: `https://tikdataapi.com/llms.txt`.
 
@@ -601,11 +602,11 @@ components:
           type: array
           description: Inputs that returned nothing, with the reason. Never charged.
           items: { $ref: "#/components/schemas/BatchError" }
-        items: { type: integer, description: "Objects returned. In the video lists batch: videos returned, for all accounts together." }
+        items: { type: integer, description: "Objects returned. In the video lists batch: videos returned, for all accounts together. In the comments batch: comments returned, for all videos together." }
         credits_charged: { type: number }
         balance_remaining: { type: number }
         cache: { type: string, enum: [miss, hit, mixed, bypass], description: "The mode of the found items when they all agree, else `mixed`." }
-        cache_hits: { type: integer, description: "Objects served from cache, at half price. In the video lists batch: accounts served from cache." }
+        cache_hits: { type: integer, description: "Objects served from cache, at half price. In the video lists batch: accounts served from cache. In the comments batch: videos served from cache." }
         request_id: { type: string, format: uuid }
     UserBatch:
       allOf:
@@ -635,6 +636,20 @@ components:
           required: [data]
           properties:
             data: { type: array, items: { $ref: "#/components/schemas/UserVideos" }, description: "One entry for each account that was read, in input order." }
+    VideoComments:
+      type: object
+      required: [video_id, comments]
+      properties:
+        video_id: { type: string, description: "The video id from the request." }
+        comments: { type: array, items: { $ref: "#/components/schemas/Comment" }, description: "In the order of TikTok: pinned first, then the most relevant. Empty when the video has no comments or has comments turned off." }
+        next_cursor: { type: string, description: "Send it to `/v1/videos/{id}/comments` as `cursor` to read on. Not there on the last page." }
+    VideoCommentsBatch:
+      allOf:
+        - $ref: "#/components/schemas/BatchMeta"
+        - type: object
+          required: [data]
+          properties:
+            data: { type: array, items: { $ref: "#/components/schemas/VideoComments" }, description: "One entry for each video that was read, in input order." }
     NotFoundReason:
       type: string
       enum: [nonexistent, banned, private, removed, unavailable]
@@ -1159,6 +1174,45 @@ paths:
           content:
             application/json: { schema: { $ref: "#/components/schemas/VideoBatch" } }
         "400": { $ref: "#/components/responses/BadRequest", description: Bad list. }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "402": { $ref: "#/components/responses/PaymentRequired" }
+        "429": { $ref: "#/components/responses/TooMany" }
+        "500": { $ref: "#/components/responses/ServerError" }
+        "503": { $ref: "#/components/responses/Upstream" }
+  /v1/videos/comments/batch:
+    post:
+      operationId: getVideosComments
+      tags: [videos]
+      summary: Comments of many videos, batch
+      description: |
+        The comments of up to 20 videos in one call, by video id: `count` comments for each video (1 to 50,
+        default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 1 credit per comment returned.
+        A video with no comments, or with comments turned off, is an entry with an empty `comments` list and
+        costs nothing. A video that could not be read is in `errors` and costs nothing. Duplicates are folded.
+        Results in input order. The `next_cursor` of an entry continues that list on `/v1/videos/{id}/comments`.
+        An entry can have fewer than `count` comments and a `next_cursor`: TikTok gives 20 comments a page,
+        and a call starts no new read after 8 seconds. The `next_cursor` then continues with no gap.
+        Also `GET /v1/videos/comments/batch?ids=1,2&count=20`.
+        When the balance covers only part of the list, the tail comes back as `no_credits` and is not fetched.
+        The limit counts `count` comments for each video.
+      parameters:
+        - { $ref: "#/components/parameters/fresh" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids: { type: array, minItems: 1, maxItems: 20, items: { type: string, pattern: "^[0-9]{1,20}$" }, description: Video ids., example: ["7106594312292453675"] }
+                count: { type: integer, minimum: 1, maximum: 50, default: 20, description: Comments for each video. }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json: { schema: { $ref: "#/components/schemas/VideoCommentsBatch" } }
+        "400": { $ref: "#/components/responses/BadRequest", description: Bad list or bad count. }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "402": { $ref: "#/components/responses/PaymentRequired" }
         "429": { $ref: "#/components/responses/TooMany" }

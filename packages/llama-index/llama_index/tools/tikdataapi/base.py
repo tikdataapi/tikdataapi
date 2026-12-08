@@ -114,6 +114,7 @@ class TikdataapiToolSpec(BaseToolSpec):
         "get_trending_videos",
         "get_video_transcript",
         "get_comments",
+        "get_videos_comments",
         "get_comment_replies",
         "get_hashtag",
         "get_hashtag_videos",
@@ -392,6 +393,34 @@ class TikdataapiToolSpec(BaseToolSpec):
             f"/v1/videos/{_numeric(video_id, 'video_id')}/comments",
             {"count": self.client.cap(count), "cursor": cursor},
         )
+
+    @_repairable
+    def get_videos_comments(self, ids: List[str], count: Optional[int] = None) -> dict:
+        """Read the comments of up to 20 TikTok videos in ONE call, by video id.
+
+        count comments for each video, in the order of TikTok: pinned first,
+        then the most relevant. One entry per video, in input order. Prefer this
+        over repeated get_comments calls. Costs 1 credit per comment; a video
+        with no comments, or with comments turned off, is an empty list and
+        costs nothing; a video that could not be read is listed in ``errors``
+        and costs nothing. To read more of one video, pass the next_cursor of
+        its entry as cursor to get_comments.
+
+        Args:
+            ids: Numeric video ids, as strings, at most 20.
+            count: Comments for each video, 1 to 50. Default 20. An entry can
+                come back shorter; its next_cursor then continues with no gap.
+        """
+        clean = [_numeric(i, "each id") for i in ids]
+        if not clean:
+            return _bad_request("give at least one video id")
+        if len(clean) > 20:
+            return _bad_request("at most 20 ids in one call")
+        if count is not None and not 1 <= count <= 50:
+            return _bad_request("count must be from 1 to 50")
+        # max_results caps the comments for each video, as it caps a page elsewhere.
+        per_video = self.client.cap(count if count is not None else 20)
+        return self.client.get("/v1/videos/comments/batch", {"ids": ",".join(clean), "count": per_video})
 
     @_repairable
     def get_comment_replies(

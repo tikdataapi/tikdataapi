@@ -630,7 +630,7 @@ export type BatchMeta = {
      */
     errors: Array<BatchError>;
     /**
-     * Objects returned. In the video lists batch: videos returned, for all accounts together.
+     * Objects returned. In the video lists batch: videos returned, for all accounts together. In the comments batch: comments returned, for all videos together.
      */
     items: number;
     credits_charged: number;
@@ -640,7 +640,7 @@ export type BatchMeta = {
      */
     cache: 'miss' | 'hit' | 'mixed' | 'bypass';
     /**
-     * Objects served from cache, at half price. In the video lists batch: accounts served from cache.
+     * Objects served from cache, at half price. In the video lists batch: accounts served from cache. In the comments batch: videos served from cache.
      */
     cache_hits: number;
     request_id: string;
@@ -680,6 +680,28 @@ export type UserVideosBatch = BatchMeta & {
      * One entry for each account that was read, in input order.
      */
     data: Array<UserVideos>;
+};
+
+export type VideoComments = {
+    /**
+     * The video id from the request.
+     */
+    video_id: string;
+    /**
+     * In the order of TikTok: pinned first, then the most relevant. Empty when the video has no comments or has comments turned off.
+     */
+    comments: Array<Comment>;
+    /**
+     * Send it to `/v1/videos/{id}/comments` as `cursor` to read on. Not there on the last page.
+     */
+    next_cursor?: string;
+};
+
+export type VideoCommentsBatch = BatchMeta & {
+    /**
+     * One entry for each video that was read, in input order.
+     */
+    data: Array<VideoComments>;
 };
 
 /**
@@ -1557,6 +1579,67 @@ export type GetVideosResponses = {
 };
 
 export type GetVideosResponse = GetVideosResponses[keyof GetVideosResponses];
+
+export type GetVideosCommentsData = {
+    body: {
+        /**
+         * Video ids.
+         */
+        ids: Array<string>;
+        /**
+         * Comments for each video.
+         */
+        count?: number;
+    };
+    path?: never;
+    query?: {
+        /**
+         * Read TikTok again and skip the cache. An item that has a cached copy costs 2x credits and is marked
+         * `"cache": "bypass"`. An item with no cached copy costs the normal price, as it would without `fresh`.
+         *
+         */
+        fresh?: boolean;
+    };
+    url: '/v1/videos/comments/batch';
+};
+
+export type GetVideosCommentsErrors = {
+    /**
+     * The request itself is wrong: a bad parameter, cursor or body. Free.
+     */
+    400: Error;
+    /**
+     * Missing or invalid key. Free.
+     */
+    401: Error;
+    /**
+     * Balance is zero. Buy a pack. Free.
+     */
+    402: Error;
+    /**
+     * Per-account rate limit. Free. Retry after `Retry-After` seconds.
+     */
+    429: Error;
+    /**
+     * A fault on our side. Free. Quote `request_id` if it persists.
+     */
+    500: Error;
+    /**
+     * Upstream failure, or all our readers are busy. Free. Retry after `Retry-After` seconds.
+     */
+    503: Error;
+};
+
+export type GetVideosCommentsError = GetVideosCommentsErrors[keyof GetVideosCommentsErrors];
+
+export type GetVideosCommentsResponses = {
+    /**
+     * OK
+     */
+    200: VideoCommentsBatch;
+};
+
+export type GetVideosCommentsResponse = GetVideosCommentsResponses[keyof GetVideosCommentsResponses];
 
 export type GetVideoData = {
     body?: never;

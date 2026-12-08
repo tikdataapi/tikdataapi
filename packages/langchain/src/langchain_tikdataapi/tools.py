@@ -442,6 +442,47 @@ class GetComments(_Base):
         }
 
 
+class _VideosCommentsArgs(BaseModel):
+    ids: Sequence[str] = Field(min_length=1, max_length=20, description="1 to 20 numeric video ids, as strings.")
+    count: int | None = Field(
+        default=None,
+        ge=1,
+        le=50,
+        description=(
+            "Comments for each video, 1 to 50. Default 20. An entry can come back shorter; its "
+            "next_cursor then continues with no gap."
+        ),
+    )
+    fresh: bool | None = Field(default=None, description=_FRESH)
+
+
+class GetVideosComments(_Base):
+    name: str = "tiktok_get_videos_comments"
+    description: str = (
+        "Comments of up to 20 TikTok videos in ONE call, by video id: count comments for each video, in "
+        "the order of TikTok (pinned first, then the most relevant). One entry per video, in input order. "
+        "Prefer this over repeated tiktok_get_comments calls. Costs 1 credit per comment; a video with no "
+        "comments, or with comments turned off, is an empty list and costs nothing; a video that could "
+        "not be read is listed in errors and costs nothing. To read more of one video, pass the "
+        "next_cursor of its entry as cursor to tiktok_get_comments."
+    )
+    args_schema: type[BaseModel] = _VideosCommentsArgs
+
+    def _call(
+        self, ids: Sequence[str], count: int | None = None, fresh: bool | None = None
+    ) -> tuple[str, dict[str, Any] | None]:
+        clean = [_numeric(i, "each id") for i in ids]
+        if not clean:
+            raise ValueError("give at least one video id")
+        if len(clean) > 20:
+            raise ValueError("at most 20 ids in one call")
+        if count is not None and not 1 <= count <= 50:
+            raise ValueError("count must be from 1 to 50")
+        # max_results caps the comments for each video, as it caps a page elsewhere.
+        per_video = self.client.cap(count if count is not None else 20)
+        return "/v1/videos/comments/batch", {"ids": ",".join(clean), "count": per_video, "fresh": fresh}
+
+
 class _RepliesArgs(BaseModel):
     video_id: str = Field(pattern=r"^\d{1,20}$", description="Numeric id of the video, as a string.")
     comment_id: str = Field(
@@ -765,6 +806,7 @@ ALL_TOOLS: tuple[type[_Base], ...] = (
     GetTrendingVideos,
     GetVideoTranscript,
     GetComments,
+    GetVideosComments,
     GetCommentReplies,
     GetHashtag,
     GetHashtagVideos,

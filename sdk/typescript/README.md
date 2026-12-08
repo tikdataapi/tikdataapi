@@ -76,9 +76,9 @@ browsers and edge runtimes; it uses `fetch`.
 
 Methods: `getMe`, `listPacks`, `createCheckout`, `getUser`, `getUsers`, `getUserVideos`, `getUsersVideos`,
 `getUserFollowers`, `getUserFollowing`, `getUserReposts`, `getUserPlaylists`, `getUserLive`, `getVideo`,
-`getVideos`, `getRelatedVideos`, `getTrendingVideos`, `getVideoTranscript`, `getComments`, `getCommentReplies`,
-`getHashtag`, `getHashtagVideos`, `getMusic`, `getMusicVideos`, `getPlaylistVideos`, `searchVideos`,
-`searchUsers`, `searchMusic`, `searchLive`, `searchHashtags`.
+`getVideos`, `getRelatedVideos`, `getTrendingVideos`, `getVideoTranscript`, `getComments`, `getVideosComments`,
+`getCommentReplies`, `getHashtag`, `getHashtagVideos`, `getMusic`, `getMusicVideos`, `getPlaylistVideos`,
+`searchVideos`, `searchUsers`, `searchMusic`, `searchLive`, `searchHashtags`.
 Pagination: pass `next_cursor` from a page back as `query.cursor`. A `user` is a username (with or without `@`)
 or a `sec_uid`.
 

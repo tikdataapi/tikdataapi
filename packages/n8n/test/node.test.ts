@@ -24,6 +24,7 @@ const MCP_TOOLS = [
 	'get_user_following',
 	'get_video',
 	'get_videos',
+	'get_videos_comments',
 	'get_comments',
 	'get_comment_replies',
 	'get_hashtag',
@@ -541,6 +542,42 @@ describe('batches', () => {
 		expect(requests[0].url).toBe('/v1/videos/batch');
 		expect(requests[0].qs).toEqual({ ids: '7106594312292453675,7106594312292453676' });
 		expect(out).toHaveLength(2);
+	});
+
+	it('gets the comments of many videos, one item per video', async () => {
+		const { ctx, requests } = context(
+			{
+				resource: 'video',
+				operation: 'getVideosComments',
+				videoIds: '7106594312292453675, 7106594312292453676 ,',
+				perVideo: 5,
+			},
+			[
+				{
+					data: [
+						{ video_id: '7106594312292453675', comments: [{ id: '1' }, { id: '2' }], next_cursor: '2' },
+						{ video_id: '7106594312292453676', comments: [] },
+					],
+				},
+			],
+		);
+		const out = await run(ctx);
+		expect(requests).toHaveLength(1);
+		expect(requests[0].url).toBe('/v1/videos/comments/batch');
+		expect(requests[0].qs).toEqual({ ids: '7106594312292453675,7106594312292453676', count: 5 });
+		expect(out.map((o) => (o.json as Body).video_id)).toEqual([
+			'7106594312292453675',
+			'7106594312292453676',
+		]);
+	});
+
+	it('asks for 20 comments of each video when Comments per Video is not set', async () => {
+		const { ctx, requests } = context(
+			{ resource: 'video', operation: 'getVideosComments', videoIds: '20' },
+			[{ data: [{ video_id: '20', comments: [] }] }],
+		);
+		await run(ctx);
+		expect(requests[0].qs).toEqual({ ids: '20', count: 20 });
 	});
 
 	it('reports the inputs a batch skipped, with the metadata option on', async () => {

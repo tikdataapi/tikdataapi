@@ -53,6 +53,7 @@ export function tikdataapi(o: TikdataapiOptions) {
     getTrendingVideos: bind(ops.getTrendingVideos),
     getVideoTranscript: bind(ops.getVideoTranscript),
     getComments: bind(ops.getComments),
+    getVideosComments: bind(ops.getVideosComments),
     getCommentReplies: bind(ops.getCommentReplies),
     getHashtag: bind(ops.getHashtag),
     getHashtagVideos: bind(ops.getHashtagVideos),

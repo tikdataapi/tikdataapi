@@ -22,12 +22,13 @@ class UserBatch:
     """
     Attributes:
         errors (list[BatchError]): Inputs that returned nothing, with the reason. Never charged.
-        items (int): Objects returned. In the video lists batch: videos returned, for all accounts together.
+        items (int): Objects returned. In the video lists batch: videos returned, for all accounts together. In the
+            comments batch: comments returned, for all videos together.
         credits_charged (float):
         balance_remaining (float):
         cache (BatchMetaCache): The mode of the found items when they all agree, else `mixed`.
         cache_hits (int): Objects served from cache, at half price. In the video lists batch: accounts served from
-            cache.
+            cache. In the comments batch: videos served from cache.
         request_id (UUID):
         data (list[User]): Found profiles, in input order.
     """
