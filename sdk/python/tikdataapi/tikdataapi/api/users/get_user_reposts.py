@@ -106,7 +106,7 @@ def sync_detailed(
 ) -> Response[Error | VideoPage]:
     """Reposts of an account
 
-     The videos that an account reposted, in the order of TikTok. 1 credit per video. `user` is a
+     The videos that an account reposted, in the order of TikTok. 0.25 credit per video. `user` is a
     username
     or a sec_uid; a username is changed to the sec_uid through the profile, free. A private account, or
     an
@@ -151,7 +151,7 @@ def sync(
 ) -> Error | VideoPage | None:
     """Reposts of an account
 
-     The videos that an account reposted, in the order of TikTok. 1 credit per video. `user` is a
+     The videos that an account reposted, in the order of TikTok. 0.25 credit per video. `user` is a
     username
     or a sec_uid; a username is changed to the sec_uid through the profile, free. A private account, or
     an
@@ -191,7 +191,7 @@ async def asyncio_detailed(
 ) -> Response[Error | VideoPage]:
     """Reposts of an account
 
-     The videos that an account reposted, in the order of TikTok. 1 credit per video. `user` is a
+     The videos that an account reposted, in the order of TikTok. 0.25 credit per video. `user` is a
     username
     or a sec_uid; a username is changed to the sec_uid through the profile, free. A private account, or
     an
@@ -234,7 +234,7 @@ async def asyncio(
 ) -> Error | VideoPage | None:
     """Reposts of an account
 
-     The videos that an account reposted, in the order of TikTok. 1 credit per video. `user` is a
+     The videos that an account reposted, in the order of TikTok. 0.25 credit per video. `user` is a
     username
     or a sec_uid; a username is changed to the sec_uid through the profile, free. A private account, or
     an

@@ -107,7 +107,7 @@ def sync_detailed(
     """Videos of a sound
 
      The videos that use a sound, in the order of the sound page of TikTok (popular videos, not newest
-    first). 1 credit per video. A sound with no public video gives an empty list, free.
+    first). 0.25 credit per video. A sound with no public video gives an empty list, free.
     New on 2026-12-03; its limits at TikTok are not measured yet.
 
     Args:
@@ -149,7 +149,7 @@ def sync(
     """Videos of a sound
 
      The videos that use a sound, in the order of the sound page of TikTok (popular videos, not newest
-    first). 1 credit per video. A sound with no public video gives an empty list, free.
+    first). 0.25 credit per video. A sound with no public video gives an empty list, free.
     New on 2026-12-03; its limits at TikTok are not measured yet.
 
     Args:
@@ -186,7 +186,7 @@ async def asyncio_detailed(
     """Videos of a sound
 
      The videos that use a sound, in the order of the sound page of TikTok (popular videos, not newest
-    first). 1 credit per video. A sound with no public video gives an empty list, free.
+    first). 0.25 credit per video. A sound with no public video gives an empty list, free.
     New on 2026-12-03; its limits at TikTok are not measured yet.
 
     Args:
@@ -226,7 +226,7 @@ async def asyncio(
     """Videos of a sound
 
      The videos that use a sound, in the order of the sound page of TikTok (popular videos, not newest
-    first). 1 credit per video. A sound with no public video gives an empty list, free.
+    first). 0.25 credit per video. A sound with no public video gives an empty list, free.
     New on 2026-12-03; its limits at TikTok are not measured yet.
 
     Args:

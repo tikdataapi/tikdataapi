@@ -106,7 +106,7 @@ def sync_detailed(
 ) -> Response[CommentPage | Error]:
     """Comments of a video
 
-     1 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the
+     0.25 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the
     comments
     of the video; their replies are at `/v1/videos/{id}/comments/{comment_id}/replies`. A video with
     comments turned off gives an empty list, free.
@@ -149,7 +149,7 @@ def sync(
 ) -> CommentPage | Error | None:
     """Comments of a video
 
-     1 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the
+     0.25 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the
     comments
     of the video; their replies are at `/v1/videos/{id}/comments/{comment_id}/replies`. A video with
     comments turned off gives an empty list, free.
@@ -187,7 +187,7 @@ async def asyncio_detailed(
 ) -> Response[CommentPage | Error]:
     """Comments of a video
 
-     1 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the
+     0.25 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the
     comments
     of the video; their replies are at `/v1/videos/{id}/comments/{comment_id}/replies`. A video with
     comments turned off gives an empty list, free.
@@ -228,7 +228,7 @@ async def asyncio(
 ) -> CommentPage | Error | None:
     """Comments of a video
 
-     1 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the
+     0.25 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the
     comments
     of the video; their replies are at `/v1/videos/{id}/comments/{comment_id}/replies`. A video with
     comments turned off gives an empty list, free.

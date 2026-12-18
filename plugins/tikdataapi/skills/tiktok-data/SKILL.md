@@ -121,16 +121,18 @@ unless the data must be seconds old — a cached read costs half.
 
 | Tool | Cost |
 |---|---|
-| `get_user`, `get_users`, `get_user_followers`, `get_user_following`, `search_users` | 1 credit per profile |
-| `get_user_videos`, `get_users_videos`, `get_user_reposts`, `get_video`, `get_videos`, `get_related_videos`, `get_trending_videos`, `get_hashtag_videos`, `get_music_videos`, `get_playlist_videos`, `search_videos` | 1 credit per video |
-| `get_user_playlists` | 1 credit per playlist |
-| `search_music` | 1 credit per sound |
-| `search_live` | 1 credit per live room |
-| `search_hashtags` | 1 credit per hashtag |
+| `get_user`, `get_users` | 1 credit per profile |
+| `get_video`, `get_videos` | 1 credit per video |
+| `get_hashtag`, `get_music` | 1 credit |
 | `get_user_live` | 1 credit, live or not |
 | `get_video_transcript` | 1 credit |
-| `get_comments`, `get_videos_comments`, `get_comment_replies` | 1 credit per comment or reply |
-| `get_hashtag`, `get_music` | 1 credit |
+| `get_user_followers`, `get_user_following`, `search_users` | 0.25 credit per profile |
+| `get_user_videos`, `get_users_videos`, `get_user_reposts`, `get_related_videos`, `get_trending_videos`, `get_hashtag_videos`, `get_music_videos`, `get_playlist_videos`, `search_videos` | 0.25 credit per video |
+| `get_comments`, `get_videos_comments`, `get_comment_replies` | 0.25 credit per comment or reply |
+| `get_user_playlists` | 0.25 credit per playlist |
+| `search_music` | 0.25 credit per sound |
+| `search_live` | 0.25 credit per live room |
+| `search_hashtags` | 0.25 credit per hashtag |
 | `get_balance` | free |
 
 Empty results and failed requests are free: a private account, a video with comments turned off, a

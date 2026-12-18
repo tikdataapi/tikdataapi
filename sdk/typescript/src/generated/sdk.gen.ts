@@ -81,7 +81,7 @@ export const getUsers = <ThrowOnError extends boolean = false>(options: Options<
  *
  * The newest videos of up to 20 accounts in one call, by username or sec_uid: `count` videos for each
  * account (1 to 16, default 3). Pinned videos first, then newest first, as on `/v1/users/{user}/videos`.
- * 1 credit per video returned. An account with no public videos, or a private one, is an entry with an
+ * 0.25 credit per video returned. An account with no public videos, or a private one, is an entry with an
  * empty `videos` list and costs nothing. An account that could not be read is in `errors` and costs
  * nothing. Duplicates are folded. Results in input order.
  * The `next_cursor` of an entry continues that list on `/v1/users/{user}/videos`.
@@ -116,7 +116,7 @@ export const getUser = <ThrowOnError extends boolean = false>(options: Options<G
 /**
  * Videos of an account
  *
- * Pinned videos first, then newest first. 1 credit per video. `user` is a username or a sec_uid; a
+ * Pinned videos first, then newest first. 0.25 credit per video. `user` is a username or a sec_uid; a
  * username is changed to the sec_uid through the profile, free. A private account gives an empty list,
  * free.
  *
@@ -130,7 +130,7 @@ export const getUserVideos = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * Followers of an account
  *
- * The accounts that follow an account, newest first, as TikTok gives them. 1 credit per profile. Each
+ * The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile. Each
  * entry is a profile with its counts; these counts may be rounded, `/v1/users/{user}` gives the exact
  * ones. `user` is a username or a sec_uid; a username is changed to the sec_uid through the profile,
  * free. An empty list is free.
@@ -147,7 +147,7 @@ export const getUserFollowers = <ThrowOnError extends boolean = false>(options: 
 /**
  * Accounts an account follows
  *
- * The accounts that an account follows, newest first, as TikTok gives them. 1 credit per profile. Each
+ * The accounts that an account follows, newest first, as TikTok gives them. 0.25 credit per profile. Each
  * entry is a profile with its counts; these counts may be rounded, `/v1/users/{user}` gives the exact
  * ones. `user` is a username or a sec_uid; a username is changed to the sec_uid through the profile,
  * free. An empty list is free.
@@ -164,7 +164,7 @@ export const getUserFollowing = <ThrowOnError extends boolean = false>(options: 
 /**
  * Reposts of an account
  *
- * The videos that an account reposted, in the order of TikTok. 1 credit per video. `user` is a username
+ * The videos that an account reposted, in the order of TikTok. 0.25 credit per video. `user` is a username
  * or a sec_uid; a username is changed to the sec_uid through the profile, free. A private account, or an
  * account with no repost, gives an empty list, free.
  * New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -179,7 +179,7 @@ export const getUserReposts = <ThrowOnError extends boolean = false>(options: Op
 /**
  * Playlists of an account
  *
- * The playlists that an account made, in the order of its profile. 1 credit per playlist. Read the videos
+ * The playlists that an account made, in the order of its profile. 0.25 credit per playlist. Read the videos
  * of a playlist with `/v1/playlists/{id}/videos`. `user` is a username or a sec_uid; a username is changed
  * to the sec_uid through the profile, free. An account with no playlist, or a private one, gives an empty
  * list, free.
@@ -230,7 +230,7 @@ export const getVideos = <ThrowOnError extends boolean = false>(options: Options
  * Comments of many videos, batch
  *
  * The comments of up to 20 videos in one call, by video id: `count` comments for each video (1 to 50,
- * default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 1 credit per comment returned.
+ * default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 0.25 credit per comment returned.
  * A video with no comments, or with comments turned off, is an entry with an empty `comments` list and
  * costs nothing. A video that could not be read is in `errors` and costs nothing. Duplicates are folded.
  * Results in input order. The `next_cursor` of an entry continues that list on `/v1/videos/{id}/comments`.
@@ -266,7 +266,7 @@ export const getVideo = <ThrowOnError extends boolean = false>(options: Options<
 /**
  * Related videos
  *
- * The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 1 credit per
+ * The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 0.25 credit per
  * video. One page of at most 16 videos and no next page: there is no `cursor`, and the answer never has
  * a `next_cursor`.
  * New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -296,7 +296,7 @@ export const getVideoTranscript = <ThrowOnError extends boolean = false>(options
 /**
  * Comments of a video
  *
- * 1 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the comments
+ * 0.25 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the comments
  * of the video; their replies are at `/v1/videos/{id}/comments/{comment_id}/replies`. A video with
  * comments turned off gives an empty list, free.
  *
@@ -310,7 +310,7 @@ export const getComments = <ThrowOnError extends boolean = false>(options: Optio
 /**
  * Replies to a comment
  *
- * 1 credit per reply, oldest first, as TikTok shows them under the comment.
+ * 0.25 credit per reply, oldest first, as TikTok shows them under the comment.
  */
 export const getCommentReplies = <ThrowOnError extends boolean = false>(options: Options<GetCommentRepliesData, ThrowOnError>): RequestResult<GetCommentRepliesResponses, GetCommentRepliesErrors, ThrowOnError> => (options.client ?? client).get<GetCommentRepliesResponses, GetCommentRepliesErrors, ThrowOnError>({
     security: [{ name: 'x-api-key', type: 'apiKey' }, { scheme: 'bearer', type: 'http' }],
@@ -332,7 +332,7 @@ export const getHashtag = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Videos of a hashtag
  *
- * 1 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
+ * 0.25 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
  * The hashtag is changed to its id through the hashtag lookup, free.
  *
  */
@@ -346,7 +346,7 @@ export const getHashtagVideos = <ThrowOnError extends boolean = false>(options: 
  * Search videos
  *
  * The videos that the general search of TikTok (the "Top" tab) finds for a query, in the order of
- * TikTok. 1 credit per video. A query with no result gives an empty list, free.
+ * TikTok. 0.25 credit per video. A query with no result gives an empty list, free.
  * Videos only: for accounts, use `/v1/search/users`; for sounds, `/v1/search/music`; for live rooms,
  * `/v1/search/live`; for hashtags, `/v1/search/hashtags`. None of the filters or the sorting of the
  * Videos tab of search (TikTok ignores them for a logged-out visitor).
@@ -363,7 +363,7 @@ export const searchVideos = <ThrowOnError extends boolean = false>(options: Opti
  * Search accounts
  *
  * The accounts that the account search of TikTok (the "Users" tab of search) finds for a query, in the
- * order of TikTok. 1 credit per account. A query with no result gives an empty list, free.
+ * order of TikTok. 0.25 credit per account. A query with no result gives an empty list, free.
  * Each entry is a short profile (`UserSummary`), what the account search of TikTok sends:
  * `followers` is rounded, and there is no following count, video count or private flag. For the
  * full, exact profile, read `/v1/users/{user}`, or `/v1/users/batch` for up to 100 accounts in one
@@ -383,7 +383,7 @@ export const searchUsers = <ThrowOnError extends boolean = false>(options: Optio
  * Search sounds
  *
  * The sounds that the sound search of TikTok (the "Sounds" tab of search) finds for a query, in the
- * order of TikTok. 1 credit per sound. A query with no result gives an empty list, free.
+ * order of TikTok. 0.25 credit per sound. A query with no result gives an empty list, free.
  * Each entry is a short sound (`MusicSummary`). For the full sound, read `/v1/music/{id}`; for the
  * videos that use it, `/v1/music/{id}/videos`.
  * New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -403,7 +403,7 @@ export const searchMusic = <ThrowOnError extends boolean = false>(options: Optio
  * and ranks the hashtags of those videos: by the number of those videos that use the hashtag, then by
  * the sum of their plays. The counts are of those videos only, not the totals of TikTok; for those,
  * read `/v1/hashtags/{name}`. There is no next page.
- * 1 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
+ * 0.25 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
  * 5 minutes, apart from the cache of `/v1/search/videos`.
  * New on 2026-12-03.
  *
@@ -418,7 +418,7 @@ export const searchHashtags = <ThrowOnError extends boolean = false>(options: Op
  * Search live rooms
  *
  * The live rooms that the live search of TikTok (the "LIVE" tab of search) finds for a query, in the
- * order of TikTok. 1 credit per room. A query with no result gives an empty list, free. Live search
+ * order of TikTok. 0.25 credit per room. A query with no result gives an empty list, free. Live search
  * often finds few rooms. No stream addresses. The answer is cached for 1 minute: the number of viewers
  * changes fast.
  * New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -449,7 +449,7 @@ export const getMusic = <ThrowOnError extends boolean = false>(options: Options<
  * Videos of a sound
  *
  * The videos that use a sound, in the order of the sound page of TikTok (popular videos, not newest
- * first). 1 credit per video. A sound with no public video gives an empty list, free.
+ * first). 0.25 credit per video. A sound with no public video gives an empty list, free.
  * New on 2026-12-03; its limits at TikTok are not measured yet.
  *
  */
@@ -462,7 +462,7 @@ export const getMusicVideos = <ThrowOnError extends boolean = false>(options: Op
 /**
  * Videos of a playlist
  *
- * The videos of a playlist, in the order of the playlist. 1 credit per video. The id is the `id` of an
+ * The videos of a playlist, in the order of the playlist. 0.25 credit per video. The id is the `id` of an
  * entry of `/v1/users/{user}/playlists`, or the number at the end of the address of the playlist. An
  * empty playlist gives an empty list, free.
  * New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -477,8 +477,8 @@ export const getPlaylistVideos = <ThrowOnError extends boolean = false>(options:
 /**
  * Trending videos
  *
- * The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 1 credit
- * per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of about 16 with
+ * The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 0.25
+ * credit per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of about 16 with
  * no position, so one call reads as many batches as `count` needs and drops repeated videos. The answer is
  * cached for 2 minutes; a call after that gives a new set, which can repeat videos of an earlier one.
  * New on 2026-12-03; its limits at TikTok are not measured yet.

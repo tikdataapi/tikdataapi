@@ -106,7 +106,7 @@ def sync_detailed(
 ) -> Response[Error | VideoPage]:
     """Videos of a playlist
 
-     The videos of a playlist, in the order of the playlist. 1 credit per video. The id is the `id` of an
+     The videos of a playlist, in the order of the playlist. 0.25 credit per video. The id is the `id` of an
     entry of `/v1/users/{user}/playlists`, or the number at the end of the address of the playlist. An
     empty playlist gives an empty list, free.
     New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -149,7 +149,7 @@ def sync(
 ) -> Error | VideoPage | None:
     """Videos of a playlist
 
-     The videos of a playlist, in the order of the playlist. 1 credit per video. The id is the `id` of an
+     The videos of a playlist, in the order of the playlist. 0.25 credit per video. The id is the `id` of an
     entry of `/v1/users/{user}/playlists`, or the number at the end of the address of the playlist. An
     empty playlist gives an empty list, free.
     New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -187,7 +187,7 @@ async def asyncio_detailed(
 ) -> Response[Error | VideoPage]:
     """Videos of a playlist
 
-     The videos of a playlist, in the order of the playlist. 1 credit per video. The id is the `id` of an
+     The videos of a playlist, in the order of the playlist. 0.25 credit per video. The id is the `id` of an
     entry of `/v1/users/{user}/playlists`, or the number at the end of the address of the playlist. An
     empty playlist gives an empty list, free.
     New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -228,7 +228,7 @@ async def asyncio(
 ) -> Error | VideoPage | None:
     """Videos of a playlist
 
-     The videos of a playlist, in the order of the playlist. 1 credit per video. The id is the `id` of an
+     The videos of a playlist, in the order of the playlist. 0.25 credit per video. The id is the `id` of an
     entry of `/v1/users/{user}/playlists`, or the number at the end of the address of the playlist. An
     empty playlist gives an empty list, free.
     New on 2026-12-03; its limits at TikTok are not measured yet.

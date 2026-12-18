@@ -103,7 +103,7 @@ def sync_detailed(
     """Search live rooms
 
      The live rooms that the live search of TikTok (the "LIVE" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per room. A query with no result gives an empty list, free. Live search
+    order of TikTok. 0.25 credit per room. A query with no result gives an empty list, free. Live search
     often finds few rooms. No stream addresses. The answer is cached for 1 minute: the number of viewers
     changes fast.
     New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -147,7 +147,7 @@ def sync(
     """Search live rooms
 
      The live rooms that the live search of TikTok (the "LIVE" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per room. A query with no result gives an empty list, free. Live search
+    order of TikTok. 0.25 credit per room. A query with no result gives an empty list, free. Live search
     often finds few rooms. No stream addresses. The answer is cached for 1 minute: the number of viewers
     changes fast.
     New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -186,7 +186,7 @@ async def asyncio_detailed(
     """Search live rooms
 
      The live rooms that the live search of TikTok (the "LIVE" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per room. A query with no result gives an empty list, free. Live search
+    order of TikTok. 0.25 credit per room. A query with no result gives an empty list, free. Live search
     often finds few rooms. No stream addresses. The answer is cached for 1 minute: the number of viewers
     changes fast.
     New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -228,7 +228,7 @@ async def asyncio(
     """Search live rooms
 
      The live rooms that the live search of TikTok (the "LIVE" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per room. A query with no result gives an empty list, free. Live search
+    order of TikTok. 0.25 credit per room. A query with no result gives an empty list, free. Live search
     often finds few rooms. No stream addresses. The answer is cached for 1 minute: the number of viewers
     changes fast.
     New on 2026-12-03; its limits at TikTok are not measured yet.

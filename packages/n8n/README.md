@@ -41,12 +41,12 @@ same reads.
 |---|---|---|---|
 | Get | `get_user` | One profile, by username or sec_uid | 1 |
 | Get Many | `get_users` | Up to 100 profiles in one request, by username | 1 per profile found |
-| Get Videos | `get_user_videos` | The videos of an account: pinned first, then newest first | 1 per video |
-| Get Videos of Many | `get_users_videos` | The newest 1 to 16 videos of up to 20 accounts in one request; one item per account | 1 per video |
-| Get Followers | `get_user_followers` | The accounts that follow an account, newest first | 1 per profile |
-| Get Following | `get_user_following` | The accounts an account follows, newest first | 1 per profile |
-| Get Reposts | `get_user_reposts` | The videos an account reposted | 1 per video |
-| Get Playlists | `get_user_playlists` | The playlists an account made | 1 per playlist |
+| Get Videos | `get_user_videos` | The videos of an account: pinned first, then newest first | 0.25 per video |
+| Get Videos of Many | `get_users_videos` | The newest 1 to 16 videos of up to 20 accounts in one request; one item per account | 0.25 per video |
+| Get Followers | `get_user_followers` | The accounts that follow an account, newest first | 0.25 per profile |
+| Get Following | `get_user_following` | The accounts an account follows, newest first | 0.25 per profile |
+| Get Reposts | `get_user_reposts` | The videos an account reposted | 0.25 per video |
+| Get Playlists | `get_user_playlists` | The playlists an account made | 0.25 per playlist |
 | Get Live State | `get_user_live` | Whether an account is live now, with its room | 1, live or not |
 
 **Video**
@@ -55,42 +55,42 @@ same reads.
 |---|---|---|---|
 | Get | `get_video` | One video by id, with its author, sound and counts | 1 |
 | Get Many | `get_videos` | Up to 100 videos in one request | 1 per video found |
-| Get Related | `get_related_videos` | The videos TikTok shows next to a video: one read of up to 16, no next page | 1 per video |
-| Get Trending | `get_trending_videos` | The explore feed of a logged-out visitor: one read of up to 50, no next page | 1 per video |
+| Get Related | `get_related_videos` | The videos TikTok shows next to a video: one read of up to 16, no next page | 0.25 per video |
+| Get Trending | `get_trending_videos` | The explore feed of a logged-out visitor: one read of up to 50, no next page | 0.25 per video |
 | Get Transcript | `get_video_transcript` | The transcript of a video from its subtitles: timed segments and text; optional **Language** | 1 |
-| Get Comments | `get_comments` | The comments of a video: pinned first, then the most relevant | 1 per comment |
-| Get Comments of Many | `get_videos_comments` | 1 to 50 comments of each of up to 20 videos in one request; one item per video | 1 per comment |
-| Get Comment Replies | `get_comment_replies` | The replies to one comment, oldest first | 1 per reply |
+| Get Comments | `get_comments` | The comments of a video: pinned first, then the most relevant | 0.25 per comment |
+| Get Comments of Many | `get_videos_comments` | 1 to 50 comments of each of up to 20 videos in one request; one item per video | 0.25 per comment |
+| Get Comment Replies | `get_comment_replies` | The replies to one comment, oldest first | 0.25 per reply |
 
 **Hashtag**
 
 | Operation | MCP tool | Reads | Credits |
 |---|---|---|---|
 | Get | `get_hashtag` | One hashtag with its counts of videos and views | 1 |
-| Get Videos | `get_hashtag_videos` | The videos of a hashtag, in the order of the hashtag page | 1 per video |
+| Get Videos | `get_hashtag_videos` | The videos of a hashtag, in the order of the hashtag page | 0.25 per video |
 
 **Music**
 
 | Operation | MCP tool | Reads | Credits |
 |---|---|---|---|
 | Get | `get_music` | One sound by id, with the number of videos that use it (rounded by TikTok) | 1 |
-| Get Videos | `get_music_videos` | The videos that use a sound, in the order of the sound page | 1 per video |
+| Get Videos | `get_music_videos` | The videos that use a sound, in the order of the sound page | 0.25 per video |
 
 **Playlist**
 
 | Operation | MCP tool | Reads | Credits |
 |---|---|---|---|
-| Get Videos | `get_playlist_videos` | The videos of a playlist, in its order | 1 per video |
+| Get Videos | `get_playlist_videos` | The videos of a playlist, in its order | 0.25 per video |
 
 **Search**
 
 | Operation | MCP tool | Reads | Credits |
 |---|---|---|---|
-| Search Videos | `search_videos` | The videos that the general ("Top") search of TikTok finds for a query, in its order | 1 per video |
-| Search Accounts | `search_users` | The accounts that the account search of TikTok finds for a query, as short profiles, in its order | 1 per profile |
-| Search Sounds | `search_music` | The sounds that the sound search of TikTok finds for a query, as short sounds, in its order | 1 per sound |
-| Search Live Rooms | `search_live` | The live rooms that the live search of TikTok finds for a query, in its order | 1 per room |
-| Search Hashtags | `search_hashtags` | The hashtags of the videos of the general search for a query, most used first: one read of up to 30, no next page | 1 per hashtag |
+| Search Videos | `search_videos` | The videos that the general ("Top") search of TikTok finds for a query, in its order | 0.25 per video |
+| Search Accounts | `search_users` | The accounts that the account search of TikTok finds for a query, as short profiles, in its order | 0.25 per profile |
+| Search Sounds | `search_music` | The sounds that the sound search of TikTok finds for a query, as short sounds, in its order | 0.25 per sound |
+| Search Live Rooms | `search_live` | The live rooms that the live search of TikTok finds for a query, in its order | 0.25 per room |
+| Search Hashtags | `search_hashtags` | The hashtags of the videos of the general search for a query, most used first: one read of up to 30, no next page | 0.25 per hashtag |
 
 **Account**
 

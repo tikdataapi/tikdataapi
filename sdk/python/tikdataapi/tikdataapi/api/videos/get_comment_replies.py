@@ -109,7 +109,7 @@ def sync_detailed(
 ) -> Response[CommentPage | Error]:
     """Replies to a comment
 
-     1 credit per reply, oldest first, as TikTok shows them under the comment.
+     0.25 credit per reply, oldest first, as TikTok shows them under the comment.
 
     Args:
         id (str):
@@ -152,7 +152,7 @@ def sync(
 ) -> CommentPage | Error | None:
     """Replies to a comment
 
-     1 credit per reply, oldest first, as TikTok shows them under the comment.
+     0.25 credit per reply, oldest first, as TikTok shows them under the comment.
 
     Args:
         id (str):
@@ -190,7 +190,7 @@ async def asyncio_detailed(
 ) -> Response[CommentPage | Error]:
     """Replies to a comment
 
-     1 credit per reply, oldest first, as TikTok shows them under the comment.
+     0.25 credit per reply, oldest first, as TikTok shows them under the comment.
 
     Args:
         id (str):
@@ -231,7 +231,7 @@ async def asyncio(
 ) -> CommentPage | Error | None:
     """Replies to a comment
 
-     1 credit per reply, oldest first, as TikTok shows them under the comment.
+     0.25 credit per reply, oldest first, as TikTok shows them under the comment.
 
     Args:
         id (str):

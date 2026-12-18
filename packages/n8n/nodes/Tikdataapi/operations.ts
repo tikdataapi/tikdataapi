@@ -143,7 +143,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/users/${paths.user(p)}/videos`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per video. A private account gives an empty list, free.',
+			credits: '0.25 credit per video. A private account gives an empty list, free.',
 		},
 		{
 			name: 'getUsersVideos',
@@ -154,7 +154,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: () => '/v1/users/videos/batch',
 			query: (p) => ({ users: cleanList(p.users ?? '', true), count: p.perUser }),
 			collection: 'data',
-			credits: '1 credit per video. An account with no public videos costs nothing.',
+			credits: '0.25 credit per video. An account with no public videos costs nothing.',
 		},
 		{
 			name: 'getUserFollowers',
@@ -165,7 +165,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/users/${paths.user(p)}/followers`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per profile. An empty list is free.',
+			credits: '0.25 credit per profile. An empty list is free.',
 		},
 		{
 			name: 'getUserFollowing',
@@ -176,7 +176,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/users/${paths.user(p)}/following`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per profile. An empty list is free.',
+			credits: '0.25 credit per profile. An empty list is free.',
 		},
 		{
 			name: 'getUserReposts',
@@ -186,7 +186,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/users/${paths.user(p)}/reposts`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per video. A private account gives an empty list, free.',
+			credits: '0.25 credit per video. A private account gives an empty list, free.',
 		},
 		{
 			name: 'getUserPlaylists',
@@ -197,7 +197,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/users/${paths.user(p)}/playlists`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per playlist. An account with no playlist gives an empty list, free.',
+			credits: '0.25 credit per playlist. An account with no playlist gives an empty list, free.',
 		},
 		{
 			name: 'getUserLive',
@@ -239,7 +239,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/videos/${paths.video(p)}/related`,
 			maxCount: 16,
 			collection: 'data',
-			credits: '1 credit per video.',
+			credits: '0.25 credit per video.',
 		},
 		{
 			name: 'getTrendingVideos',
@@ -250,7 +250,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: () => '/v1/trending/videos',
 			maxCount: 50,
 			collection: 'data',
-			credits: '1 credit per video.',
+			credits: '0.25 credit per video.',
 		},
 		{
 			name: 'getVideoTranscript',
@@ -271,7 +271,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/videos/${paths.video(p)}/comments`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per comment. A video with comments turned off gives an empty list, free.',
+			credits: '0.25 credit per comment. A video with comments turned off gives an empty list, free.',
 		},
 		{
 			name: 'getVideosComments',
@@ -283,7 +283,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			query: (p) => ({ ids: cleanList(p.videoIds ?? '', false), count: p.perVideo }),
 			collection: 'data',
 			credits:
-				'1 credit per comment. A video with no comments, or with comments turned off, costs nothing.',
+				'0.25 credit per comment. A video with no comments, or with comments turned off, costs nothing.',
 		},
 		{
 			name: 'getCommentReplies',
@@ -294,7 +294,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 				`/v1/videos/${paths.video(p)}/comments/${segment(String(p.commentId ?? ''))}/replies`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per reply.',
+			credits: '0.25 credit per reply.',
 		},
 	],
 	hashtag: [
@@ -315,7 +315,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/hashtags/${paths.hashtag(p)}/videos`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per video.',
+			credits: '0.25 credit per video.',
 		},
 	],
 	music: [
@@ -337,7 +337,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/music/${paths.music(p)}/videos`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per video.',
+			credits: '0.25 credit per video.',
 		},
 	],
 	playlist: [
@@ -349,7 +349,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			path: (p) => `/v1/playlists/${paths.playlist(p)}/videos`,
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per video. An empty playlist is free.',
+			credits: '0.25 credit per video. An empty playlist is free.',
 		},
 	],
 	search: [
@@ -363,7 +363,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			query: (p) => ({ query: cleanQuery(p.query ?? '') }),
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per video. A query with no result gives an empty list, free.',
+			credits: '0.25 credit per video. A query with no result gives an empty list, free.',
 		},
 		{
 			name: 'searchUsers',
@@ -375,7 +375,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			query: (p) => ({ query: cleanQuery(p.query ?? '') }),
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per profile. A query with no result gives an empty list, free.',
+			credits: '0.25 credit per profile. A query with no result gives an empty list, free.',
 		},
 		{
 			name: 'searchMusic',
@@ -387,7 +387,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			query: (p) => ({ query: cleanQuery(p.query ?? '') }),
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per sound. A query with no result gives an empty list, free.',
+			credits: '0.25 credit per sound. A query with no result gives an empty list, free.',
 		},
 		{
 			name: 'searchLive',
@@ -399,7 +399,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			query: (p) => ({ query: cleanQuery(p.query ?? '') }),
 			paged: true,
 			collection: 'data',
-			credits: '1 credit per room. A query with no result gives an empty list, free.',
+			credits: '0.25 credit per room. A query with no result gives an empty list, free.',
 		},
 		{
 			name: 'searchHashtags',
@@ -411,7 +411,7 @@ export const OPERATIONS: Record<Resource, OperationSpec[]> = {
 			query: (p) => ({ query: cleanQuery(p.query ?? '') }),
 			maxCount: 30,
 			collection: 'data',
-			credits: '1 credit per hashtag. A query with no result gives an empty list, free.',
+			credits: '0.25 credit per hashtag. A query with no result gives an empty list, free.',
 		},
 	],
 	account: [

@@ -56,31 +56,31 @@ The names are the names of the tools of the hosted MCP server.
 |---|---|---|
 | `get_user` | One profile, by username or `sec_uid` | 1 |
 | `get_users` | Up to 100 profiles in one call, by username | 1 per profile |
-| `get_user_videos` | The videos of an account: pinned first, then newest first | 1 per video |
-| `get_users_videos` | The newest 1 to 16 videos of up to 20 accounts in one call | 1 per video |
-| `get_user_followers` | The accounts that follow an account, newest first | 1 per profile |
-| `get_user_following` | The accounts an account follows, newest first | 1 per profile |
-| `get_user_reposts` | The videos an account reposted | 1 per video |
-| `get_user_playlists` | The playlists an account made | 1 per playlist |
+| `get_user_videos` | The videos of an account: pinned first, then newest first | 0.25 per video |
+| `get_users_videos` | The newest 1 to 16 videos of up to 20 accounts in one call | 0.25 per video |
+| `get_user_followers` | The accounts that follow an account, newest first | 0.25 per profile |
+| `get_user_following` | The accounts an account follows, newest first | 0.25 per profile |
+| `get_user_reposts` | The videos an account reposted | 0.25 per video |
+| `get_user_playlists` | The playlists an account made | 0.25 per playlist |
 | `get_user_live` | Whether an account is live now, with its room | 1, live or not |
 | `get_video` | One video, with its author, sound and counts | 1 |
 | `get_videos` | Up to 100 videos in one call | 1 per video |
-| `get_related_videos` | The videos TikTok shows next to a video: one page of up to 16, no cursor | 1 per video |
-| `get_trending_videos` | The explore feed of a logged-out visitor: up to 50, no cursor | 1 per video |
+| `get_related_videos` | The videos TikTok shows next to a video: one page of up to 16, no cursor | 0.25 per video |
+| `get_trending_videos` | The explore feed of a logged-out visitor: up to 50, no cursor | 0.25 per video |
 | `get_video_transcript` | The transcript of a video from its subtitles: timed segments and text | 1 |
-| `get_comments` | The comments of a video: pinned first, then the most relevant | 1 per comment |
-| `get_videos_comments` | 1 to 50 comments of each of up to 20 videos in one call | 1 per comment |
-| `get_comment_replies` | The replies to one comment, oldest first | 1 per reply |
+| `get_comments` | The comments of a video: pinned first, then the most relevant | 0.25 per comment |
+| `get_videos_comments` | 1 to 50 comments of each of up to 20 videos in one call | 0.25 per comment |
+| `get_comment_replies` | The replies to one comment, oldest first | 0.25 per reply |
 | `get_hashtag` | One hashtag with its counts of videos and views | 1 |
-| `get_hashtag_videos` | The videos of a hashtag, in the order of the hashtag page | 1 per video |
+| `get_hashtag_videos` | The videos of a hashtag, in the order of the hashtag page | 0.25 per video |
 | `get_music` | One sound (music) by id, with the number of videos that use it | 1 |
-| `get_music_videos` | The videos that use a sound, in the order of the sound page | 1 per video |
-| `get_playlist_videos` | The videos of a playlist, in its order | 1 per video |
-| `search_videos` | The videos that the general ("Top") search of TikTok finds for a query | 1 per video |
-| `search_users` | The accounts that the account search of TikTok finds for a query, as short profiles | 1 per profile |
-| `search_music` | The sounds that the sound search of TikTok finds for a query, as short sounds | 1 per sound |
-| `search_live` | The live rooms that the live search of TikTok finds for a query | 1 per room |
-| `search_hashtags` | The hashtags of the videos of the general search for a query, most used first: up to 30, no cursor | 1 per hashtag |
+| `get_music_videos` | The videos that use a sound, in the order of the sound page | 0.25 per video |
+| `get_playlist_videos` | The videos of a playlist, in its order | 0.25 per video |
+| `search_videos` | The videos that the general ("Top") search of TikTok finds for a query | 0.25 per video |
+| `search_users` | The accounts that the account search of TikTok finds for a query, as short profiles | 0.25 per profile |
+| `search_music` | The sounds that the sound search of TikTok finds for a query, as short sounds | 0.25 per sound |
+| `search_live` | The live rooms that the live search of TikTok finds for a query | 0.25 per room |
+| `search_hashtags` | The hashtags of the videos of the general search for a query, most used first: up to 30, no cursor | 0.25 per hashtag |
 | `get_balance` | Credits left and rate limit | free |
 
 Empty results and failed requests cost nothing: a private account, a video with comments turned off, a deleted

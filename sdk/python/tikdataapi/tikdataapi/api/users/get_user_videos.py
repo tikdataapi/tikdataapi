@@ -106,7 +106,7 @@ def sync_detailed(
 ) -> Response[Error | VideoPage]:
     """Videos of an account
 
-     Pinned videos first, then newest first. 1 credit per video. `user` is a username or a sec_uid; a
+     Pinned videos first, then newest first. 0.25 credit per video. `user` is a username or a sec_uid; a
     username is changed to the sec_uid through the profile, free. A private account gives an empty list,
     free.
 
@@ -148,7 +148,7 @@ def sync(
 ) -> Error | VideoPage | None:
     """Videos of an account
 
-     Pinned videos first, then newest first. 1 credit per video. `user` is a username or a sec_uid; a
+     Pinned videos first, then newest first. 0.25 credit per video. `user` is a username or a sec_uid; a
     username is changed to the sec_uid through the profile, free. A private account gives an empty list,
     free.
 
@@ -185,7 +185,7 @@ async def asyncio_detailed(
 ) -> Response[Error | VideoPage]:
     """Videos of an account
 
-     Pinned videos first, then newest first. 1 credit per video. `user` is a username or a sec_uid; a
+     Pinned videos first, then newest first. 0.25 credit per video. `user` is a username or a sec_uid; a
     username is changed to the sec_uid through the profile, free. A private account gives an empty list,
     free.
 
@@ -225,7 +225,7 @@ async def asyncio(
 ) -> Error | VideoPage | None:
     """Videos of an account
 
-     Pinned videos first, then newest first. 1 credit per video. `user` is a username or a sec_uid; a
+     Pinned videos first, then newest first. 0.25 credit per video. `user` is a username or a sec_uid; a
     username is changed to the sec_uid through the profile, free. A private account gives an empty list,
     free.
 

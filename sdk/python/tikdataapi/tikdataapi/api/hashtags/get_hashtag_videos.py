@@ -106,7 +106,7 @@ def sync_detailed(
 ) -> Response[Error | VideoPage]:
     """Videos of a hashtag
 
-     1 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
+     0.25 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
     The hashtag is changed to its id through the hashtag lookup, free.
 
     Args:
@@ -147,7 +147,7 @@ def sync(
 ) -> Error | VideoPage | None:
     """Videos of a hashtag
 
-     1 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
+     0.25 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
     The hashtag is changed to its id through the hashtag lookup, free.
 
     Args:
@@ -183,7 +183,7 @@ async def asyncio_detailed(
 ) -> Response[Error | VideoPage]:
     """Videos of a hashtag
 
-     1 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
+     0.25 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
     The hashtag is changed to its id through the hashtag lookup, free.
 
     Args:
@@ -222,7 +222,7 @@ async def asyncio(
 ) -> Error | VideoPage | None:
     """Videos of a hashtag
 
-     1 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
+     0.25 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
     The hashtag is changed to its id through the hashtag lookup, free.
 
     Args:

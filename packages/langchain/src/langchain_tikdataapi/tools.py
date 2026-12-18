@@ -158,7 +158,7 @@ class GetUserVideos(_Base):
     name: str = "tiktok_get_user_videos"
     description: str = (
         "Videos of one TikTok account: pinned videos first, then newest first, with their counts of "
-        "plays, likes, comments and shares. Pages with next_cursor. Costs 1 credit per video; a private "
+        "plays, likes, comments and shares. Pages with next_cursor. Costs 0.25 credit per video; a private "
         "account gives an empty list and costs nothing."
     )
     args_schema: type[BaseModel] = _UserVideosArgs
@@ -253,7 +253,7 @@ class GetUserReposts(_UserList):
     name: str = "tiktok_get_user_reposts"
     description: str = (
         "Videos that one TikTok account reposted, by username or sec_uid, in the order of TikTok. Pages "
-        "with next_cursor. Costs 1 credit per video; a private account or an account with no repost "
+        "with next_cursor. Costs 0.25 credit per video; a private account or an account with no repost "
         "gives an empty list and costs nothing."
     )
     args_schema: type[BaseModel] = _UserVideosArgs
@@ -272,7 +272,7 @@ class GetUserPlaylists(_UserList):
     description: str = (
         "Playlists that one TikTok account made, by username or sec_uid: id, name, number of videos, "
         "cover and author of each. Read the videos of one with tiktok_get_playlist_videos. Pages with "
-        "next_cursor. Costs 1 credit per playlist; an account with no playlist gives an empty list and "
+        "next_cursor. Costs 0.25 credit per playlist; an account with no playlist gives an empty list and "
         "costs nothing."
     )
     args_schema: type[BaseModel] = _UserPlaylistsArgs
@@ -350,7 +350,7 @@ class GetRelatedVideos(_Base):
     name: str = "tiktok_get_related_videos"
     description: str = (
         'Videos that TikTok shows next to one video ("You may like"), in the order of TikTok. One page '
-        "of at most 16 videos, with no next page. Costs 1 credit per video."
+        "of at most 16 videos, with no next page. Costs 0.25 credit per video."
     )
     args_schema: type[BaseModel] = _RelatedArgs
 
@@ -375,7 +375,7 @@ class GetTrendingVideos(_Base):
     description: str = (
         "Videos of the explore feed that TikTok shows a logged-out visitor, as TikTok gives them, with "
         "no repeats in one answer. No cursor: a call after the cache window (2 minutes) gives a new "
-        "set. Costs 1 credit per video."
+        "set. Costs 0.25 credit per video."
     )
     args_schema: type[BaseModel] = _TrendingArgs
 
@@ -427,7 +427,7 @@ class GetComments(_Base):
     description: str = (
         "Comments of one TikTok video, in the order of TikTok: pinned first, then the most relevant. "
         "Only the comments of the video; read the replies to one comment with "
-        "tiktok_get_comment_replies. Pages with next_cursor. Costs 1 credit per comment; a video with "
+        "tiktok_get_comment_replies. Pages with next_cursor. Costs 0.25 credit per comment; a video with "
         "comments turned off gives an empty list and costs nothing."
     )
     args_schema: type[BaseModel] = _CommentsArgs
@@ -461,7 +461,7 @@ class GetVideosComments(_Base):
     description: str = (
         "Comments of up to 20 TikTok videos in ONE call, by video id: count comments for each video, in "
         "the order of TikTok (pinned first, then the most relevant). One entry per video, in input order. "
-        "Prefer this over repeated tiktok_get_comments calls. Costs 1 credit per comment; a video with no "
+        "Prefer this over repeated tiktok_get_comments calls. Costs 0.25 credit per comment; a video with no "
         "comments, or with comments turned off, is an empty list and costs nothing; a video that could "
         "not be read is listed in errors and costs nothing. To read more of one video, pass the "
         "next_cursor of its entry as cursor to tiktok_get_comments."
@@ -498,7 +498,7 @@ class GetCommentReplies(_Base):
     description: str = (
         "Replies to one comment of a TikTok video, oldest first, as TikTok shows them under the "
         "comment. The replies field of a comment says how many there are. Pages with next_cursor. "
-        "Costs 1 credit per reply."
+        "Costs 0.25 credit per reply."
     )
     args_schema: type[BaseModel] = _RepliesArgs
 
@@ -550,7 +550,7 @@ class GetHashtagVideos(_Base):
     name: str = "tiktok_get_hashtag_videos"
     description: str = (
         "Videos of one TikTok hashtag, in the order of the hashtag page of TikTok: popular videos, not "
-        "newest first. Pages with next_cursor. Costs 1 credit per video."
+        "newest first. Pages with next_cursor. Costs 0.25 credit per video."
     )
     args_schema: type[BaseModel] = _HashtagVideosArgs
 
@@ -601,7 +601,7 @@ class GetMusicVideos(_Base):
     name: str = "tiktok_get_music_videos"
     description: str = (
         "Videos that use one TikTok sound, in the order of the sound page of TikTok: popular videos, "
-        "not newest first. Pages with next_cursor. Costs 1 credit per video."
+        "not newest first. Pages with next_cursor. Costs 0.25 credit per video."
     )
     args_schema: type[BaseModel] = _MusicVideosArgs
 
@@ -690,7 +690,7 @@ class SearchVideos(_Search):
         'Videos that the general search of TikTok (the "Top" tab) finds for a query, in the order of '
         "TikTok. Videos only: for accounts use tiktok_search_users, for sounds tiktok_search_music, for "
         "live rooms tiktok_search_live, for hashtags tiktok_search_hashtags. No filters or sorting. Pages "
-        "with next_cursor. Costs 1 credit per video; a query with no result gives an empty list and costs "
+        "with next_cursor. Costs 0.25 credit per video; a query with no result gives an empty list and costs "
         "nothing."
     )
     args_schema: type[BaseModel] = _search_args("street food", 12)
@@ -703,7 +703,7 @@ class SearchUsers(_Search):
         'Accounts that the account search of TikTok (the "Users" tab) finds for a query, in the order '
         "of TikTok. Each entry is a short profile: id, username, sec_uid, nickname, bio, avatar, "
         "verified, followers (rounded by TikTok) and likes. For the full, exact profile use "
-        "tiktok_get_user or tiktok_get_users. Pages with next_cursor. Costs 1 credit per account; a "
+        "tiktok_get_user or tiktok_get_users. Pages with next_cursor. Costs 0.25 credit per account; a "
         "query with no result gives an empty list and costs nothing."
     )
     args_schema: type[BaseModel] = _search_args("cooking", 10)
@@ -717,7 +717,7 @@ class SearchMusic(_Search):
         "order of TikTok. Each entry is a short sound: id, title, author, album, duration, cover, whether "
         "it is an original sound, and the number of videos that use it when TikTok gives it. For the full "
         "sound use tiktok_get_music, for its videos tiktok_get_music_videos. Pages with next_cursor. Costs "
-        "1 credit per sound; a query with no result gives an empty list and costs nothing."
+        "0.25 credit per sound; a query with no result gives an empty list and costs nothing."
     )
     args_schema: type[BaseModel] = _search_args("lofi", 12)
     kind: str = "music"
@@ -728,7 +728,7 @@ class SearchLive(_Search):
     description: str = (
         'Live rooms that the live search of TikTok (the "LIVE" tab) finds for a query, in the order of '
         "TikTok: room id, title, viewers now, start time, cover and the account that hosts it. No stream "
-        "addresses. Results change fast; the cache window is 1 minute. Costs 1 credit per room; a query "
+        "addresses. Results change fast; the cache window is 1 minute. Costs 0.25 credit per room; a query "
         "with no result gives an empty list and costs nothing."
     )
     args_schema: type[BaseModel] = _search_args("cooking", 12)
@@ -757,7 +757,7 @@ class SearchHashtags(_Base):
         "this reads about 24 videos of the general search (tiktok_search_videos) and ranks the hashtags of "
         "those videos: result_videos is how many of them use the hashtag, result_plays the sum of their "
         "plays. These are not the totals of TikTok: for the total views and videos of a hashtag use "
-        "tiktok_get_hashtag. No next page. Costs 1 credit per hashtag; a query with no result gives an "
+        "tiktok_get_hashtag. No next page. Costs 0.25 credit per hashtag; a query with no result gives an "
         "empty list and costs nothing."
     )
     args_schema: type[BaseModel] = _HashtagSearchArgs

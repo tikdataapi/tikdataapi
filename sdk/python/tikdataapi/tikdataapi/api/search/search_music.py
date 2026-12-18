@@ -105,7 +105,7 @@ def sync_detailed(
     """Search sounds
 
      The sounds that the sound search of TikTok (the "Sounds" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per sound. A query with no result gives an empty list, free.
+    order of TikTok. 0.25 credit per sound. A query with no result gives an empty list, free.
     Each entry is a short sound (`MusicSummary`). For the full sound, read `/v1/music/{id}`; for the
     videos that use it, `/v1/music/{id}/videos`.
     New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -149,7 +149,7 @@ def sync(
     """Search sounds
 
      The sounds that the sound search of TikTok (the "Sounds" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per sound. A query with no result gives an empty list, free.
+    order of TikTok. 0.25 credit per sound. A query with no result gives an empty list, free.
     Each entry is a short sound (`MusicSummary`). For the full sound, read `/v1/music/{id}`; for the
     videos that use it, `/v1/music/{id}/videos`.
     New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -188,7 +188,7 @@ async def asyncio_detailed(
     """Search sounds
 
      The sounds that the sound search of TikTok (the "Sounds" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per sound. A query with no result gives an empty list, free.
+    order of TikTok. 0.25 credit per sound. A query with no result gives an empty list, free.
     Each entry is a short sound (`MusicSummary`). For the full sound, read `/v1/music/{id}`; for the
     videos that use it, `/v1/music/{id}/videos`.
     New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -230,7 +230,7 @@ async def asyncio(
     """Search sounds
 
      The sounds that the sound search of TikTok (the "Sounds" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per sound. A query with no result gives an empty list, free.
+    order of TikTok. 0.25 credit per sound. A query with no result gives an empty list, free.
     Each entry is a short sound (`MusicSummary`). For the full sound, read `/v1/music/{id}`; for the
     videos that use it, `/v1/music/{id}/videos`.
     New on 2026-12-03; its limits at TikTok are not measured yet.

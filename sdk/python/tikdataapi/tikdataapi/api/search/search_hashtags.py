@@ -106,7 +106,7 @@ def sync_detailed(
     and ranks the hashtags of those videos: by the number of those videos that use the hashtag, then by
     the sum of their plays. The counts are of those videos only, not the totals of TikTok; for those,
     read `/v1/hashtags/{name}`. There is no next page.
-    1 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
+    0.25 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
     5 minutes, apart from the cache of `/v1/search/videos`.
     New on 2026-12-03.
 
@@ -151,7 +151,7 @@ def sync(
     and ranks the hashtags of those videos: by the number of those videos that use the hashtag, then by
     the sum of their plays. The counts are of those videos only, not the totals of TikTok; for those,
     read `/v1/hashtags/{name}`. There is no next page.
-    1 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
+    0.25 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
     5 minutes, apart from the cache of `/v1/search/videos`.
     New on 2026-12-03.
 
@@ -191,7 +191,7 @@ async def asyncio_detailed(
     and ranks the hashtags of those videos: by the number of those videos that use the hashtag, then by
     the sum of their plays. The counts are of those videos only, not the totals of TikTok; for those,
     read `/v1/hashtags/{name}`. There is no next page.
-    1 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
+    0.25 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
     5 minutes, apart from the cache of `/v1/search/videos`.
     New on 2026-12-03.
 
@@ -234,7 +234,7 @@ async def asyncio(
     and ranks the hashtags of those videos: by the number of those videos that use the hashtag, then by
     the sum of their plays. The counts are of those videos only, not the totals of TikTok; for those,
     read `/v1/hashtags/{name}`. There is no next page.
-    1 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
+    0.25 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
     5 minutes, apart from the cache of `/v1/search/videos`.
     New on 2026-12-03.
 

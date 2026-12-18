@@ -101,7 +101,7 @@ def sync_detailed(
     """Search videos
 
      The videos that the general search of TikTok (the "Top" tab) finds for a query, in the order of
-    TikTok. 1 credit per video. A query with no result gives an empty list, free.
+    TikTok. 0.25 credit per video. A query with no result gives an empty list, free.
     Videos only: for accounts, use `/v1/search/users`; for sounds, `/v1/search/music`; for live rooms,
     `/v1/search/live`; for hashtags, `/v1/search/hashtags`. None of the filters or the sorting of the
     Videos tab of search (TikTok ignores them for a logged-out visitor).
@@ -146,7 +146,7 @@ def sync(
     """Search videos
 
      The videos that the general search of TikTok (the "Top" tab) finds for a query, in the order of
-    TikTok. 1 credit per video. A query with no result gives an empty list, free.
+    TikTok. 0.25 credit per video. A query with no result gives an empty list, free.
     Videos only: for accounts, use `/v1/search/users`; for sounds, `/v1/search/music`; for live rooms,
     `/v1/search/live`; for hashtags, `/v1/search/hashtags`. None of the filters or the sorting of the
     Videos tab of search (TikTok ignores them for a logged-out visitor).
@@ -186,7 +186,7 @@ async def asyncio_detailed(
     """Search videos
 
      The videos that the general search of TikTok (the "Top" tab) finds for a query, in the order of
-    TikTok. 1 credit per video. A query with no result gives an empty list, free.
+    TikTok. 0.25 credit per video. A query with no result gives an empty list, free.
     Videos only: for accounts, use `/v1/search/users`; for sounds, `/v1/search/music`; for live rooms,
     `/v1/search/live`; for hashtags, `/v1/search/hashtags`. None of the filters or the sorting of the
     Videos tab of search (TikTok ignores them for a logged-out visitor).
@@ -229,7 +229,7 @@ async def asyncio(
     """Search videos
 
      The videos that the general search of TikTok (the "Top" tab) finds for a query, in the order of
-    TikTok. 1 credit per video. A query with no result gives an empty list, free.
+    TikTok. 0.25 credit per video. A query with no result gives an empty list, free.
     Videos only: for accounts, use `/v1/search/users`; for sounds, `/v1/search/music`; for live rooms,
     `/v1/search/live`; for hashtags, `/v1/search/hashtags`. None of the filters or the sorting of the
     Videos tab of search (TikTok ignores them for a logged-out visitor).

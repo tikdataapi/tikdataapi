@@ -105,7 +105,7 @@ def sync_detailed(
     """Search accounts
 
      The accounts that the account search of TikTok (the "Users" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per account. A query with no result gives an empty list, free.
+    order of TikTok. 0.25 credit per account. A query with no result gives an empty list, free.
     Each entry is a short profile (`UserSummary`), what the account search of TikTok sends:
     `followers` is rounded, and there is no following count, video count or private flag. For the
     full, exact profile, read `/v1/users/{user}`, or `/v1/users/batch` for up to 100 accounts in one
@@ -153,7 +153,7 @@ def sync(
     """Search accounts
 
      The accounts that the account search of TikTok (the "Users" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per account. A query with no result gives an empty list, free.
+    order of TikTok. 0.25 credit per account. A query with no result gives an empty list, free.
     Each entry is a short profile (`UserSummary`), what the account search of TikTok sends:
     `followers` is rounded, and there is no following count, video count or private flag. For the
     full, exact profile, read `/v1/users/{user}`, or `/v1/users/batch` for up to 100 accounts in one
@@ -196,7 +196,7 @@ async def asyncio_detailed(
     """Search accounts
 
      The accounts that the account search of TikTok (the "Users" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per account. A query with no result gives an empty list, free.
+    order of TikTok. 0.25 credit per account. A query with no result gives an empty list, free.
     Each entry is a short profile (`UserSummary`), what the account search of TikTok sends:
     `followers` is rounded, and there is no following count, video count or private flag. For the
     full, exact profile, read `/v1/users/{user}`, or `/v1/users/batch` for up to 100 accounts in one
@@ -242,7 +242,7 @@ async def asyncio(
     """Search accounts
 
      The accounts that the account search of TikTok (the "Users" tab of search) finds for a query, in the
-    order of TikTok. 1 credit per account. A query with no result gives an empty list, free.
+    order of TikTok. 0.25 credit per account. A query with no result gives an empty list, free.
     Each entry is a short profile (`UserSummary`), what the account search of TikTok sends:
     `followers` is rounded, and there is no following count, video count or private flag. For the
     full, exact profile, read `/v1/users/{user}`, or `/v1/users/batch` for up to 100 accounts in one

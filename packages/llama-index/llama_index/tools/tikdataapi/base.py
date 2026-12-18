@@ -194,7 +194,7 @@ class TikdataapiToolSpec(BaseToolSpec):
         """Read the newest videos of up to 20 TikTok accounts in ONE call.
 
         One entry per account, pinned videos first. Prefer this over repeated
-        get_user_videos calls. Costs 1 credit per video; an account with no
+        get_user_videos calls. Costs 0.25 credit per video; an account with no
         public videos, or a private one, is an empty list and costs nothing.
 
         Args:
@@ -216,7 +216,7 @@ class TikdataapiToolSpec(BaseToolSpec):
     def get_user_reposts(self, user: str, count: Optional[int] = None, cursor: Optional[str] = None) -> dict:
         """Read the videos that one TikTok account reposted, in the order of TikTok.
 
-        Costs 1 credit per video; a private account or an account with no repost
+        Costs 0.25 credit per video; a private account or an account with no repost
         gives an empty list and costs nothing.
 
         Args:
@@ -231,7 +231,7 @@ class TikdataapiToolSpec(BaseToolSpec):
     def get_user_playlists(self, user: str, count: Optional[int] = None, cursor: Optional[str] = None) -> dict:
         """Read the playlists that one TikTok account made: id, name, number of videos, cover and author.
 
-        Read the videos of one with get_playlist_videos. Costs 1 credit per
+        Read the videos of one with get_playlist_videos. Costs 0.25 credit per
         playlist; an account with no playlist gives an empty list and costs
         nothing.
 
@@ -266,7 +266,7 @@ class TikdataapiToolSpec(BaseToolSpec):
         """Read the accounts that follow one TikTok account, newest first, as TikTok gives them.
 
         Each entry is a profile with its counts; the counts may be rounded,
-        get_user gives the exact ones. Costs 1 credit per account; an empty list
+        get_user gives the exact ones. Costs 0.25 credit per account; an empty list
         costs nothing.
 
         Args:
@@ -282,7 +282,7 @@ class TikdataapiToolSpec(BaseToolSpec):
         """Read the accounts that one TikTok account follows, newest first, as TikTok gives them.
 
         Each entry is a profile with its counts; the counts may be rounded,
-        get_user gives the exact ones. Costs 1 credit per account; an empty list
+        get_user gives the exact ones. Costs 0.25 credit per account; an empty list
         costs nothing.
 
         Args:
@@ -330,7 +330,7 @@ class TikdataapiToolSpec(BaseToolSpec):
     def get_related_videos(self, video_id: str, count: Optional[int] = None) -> dict:
         """Read the videos that TikTok shows next to one video ("You may like"), in its order.
 
-        One page of at most 16 videos, with no next page. Costs 1 credit per video.
+        One page of at most 16 videos, with no next page. Costs 0.25 credit per video.
 
         Args:
             video_id: Numeric id of the video, as a string.
@@ -346,7 +346,7 @@ class TikdataapiToolSpec(BaseToolSpec):
         """Read the videos of the explore feed that TikTok shows a logged-out visitor.
 
         No repeats in one answer. No cursor and no next page: a call after the
-        cache window (2 minutes) gives a new set. Costs 1 credit per video.
+        cache window (2 minutes) gives a new set. Costs 0.25 credit per video.
 
         Args:
             count: Videos to return, 1 to 50. Default 16.
@@ -379,7 +379,7 @@ class TikdataapiToolSpec(BaseToolSpec):
         """Read the comments of one TikTok video: pinned first, then the most relevant.
 
         Only the comments of the video; read the replies to one comment with
-        get_comment_replies. Costs 1 credit per comment; a video with comments
+        get_comment_replies. Costs 0.25 credit per comment; a video with comments
         turned off gives an empty list and costs nothing.
 
         Args:
@@ -400,7 +400,7 @@ class TikdataapiToolSpec(BaseToolSpec):
 
         count comments for each video, in the order of TikTok: pinned first,
         then the most relevant. One entry per video, in input order. Prefer this
-        over repeated get_comments calls. Costs 1 credit per comment; a video
+        over repeated get_comments calls. Costs 0.25 credit per comment; a video
         with no comments, or with comments turned off, is an empty list and
         costs nothing; a video that could not be read is listed in ``errors``
         and costs nothing. To read more of one video, pass the next_cursor of
@@ -426,7 +426,7 @@ class TikdataapiToolSpec(BaseToolSpec):
     def get_comment_replies(
         self, video_id: str, comment_id: str, count: Optional[int] = None, cursor: Optional[str] = None
     ) -> dict:
-        """Read the replies to one comment of a TikTok video, oldest first. Costs 1 credit per reply.
+        """Read the replies to one comment of a TikTok video, oldest first. Costs 0.25 credit per reply.
 
         The ``replies`` field of a comment says how many there are.
 
@@ -458,7 +458,7 @@ class TikdataapiToolSpec(BaseToolSpec):
 
     @_repairable
     def get_hashtag_videos(self, name: str, count: Optional[int] = None, cursor: Optional[str] = None) -> dict:
-        """Read the videos of one TikTok hashtag, in the order of its hashtag page. Costs 1 credit per video.
+        """Read the videos of one TikTok hashtag, in the order of its hashtag page. Costs 0.25 credit per video.
 
         The order is the one of TikTok: popular videos, not newest first.
 
@@ -492,7 +492,7 @@ class TikdataapiToolSpec(BaseToolSpec):
 
     @_repairable
     def get_music_videos(self, music_id: str, count: Optional[int] = None, cursor: Optional[str] = None) -> dict:
-        """Read the videos that use one TikTok sound, in the order of its sound page. Costs 1 credit per video.
+        """Read the videos that use one TikTok sound, in the order of its sound page. Costs 0.25 credit per video.
 
         The order is the one of TikTok: popular videos, not newest first.
 
@@ -512,7 +512,7 @@ class TikdataapiToolSpec(BaseToolSpec):
     def get_playlist_videos(
         self, playlist_id: str, count: Optional[int] = None, cursor: Optional[str] = None
     ) -> dict:
-        """Read the videos of one TikTok playlist, in its order. Costs 1 credit per video.
+        """Read the videos of one TikTok playlist, in its order. Costs 0.25 credit per video.
 
         Args:
             playlist_id: Numeric id of the playlist, as a string: the id of an
@@ -535,7 +535,7 @@ class TikdataapiToolSpec(BaseToolSpec):
 
         Videos only: for accounts use search_users, for sounds search_music, for
         live rooms search_live, for hashtags search_hashtags. No filters or
-        sorting. Costs 1 credit per video; a query with no result gives an empty
+        sorting. Costs 0.25 credit per video; a query with no result gives an empty
         list and costs nothing.
 
         Args:
@@ -552,7 +552,7 @@ class TikdataapiToolSpec(BaseToolSpec):
 
         Each entry is a short profile: id, username, sec_uid, nickname, bio,
         avatar, verified, followers (rounded by TikTok) and likes. For the full,
-        exact profile use get_user or get_users. Costs 1 credit per account; a
+        exact profile use get_user or get_users. Costs 0.25 credit per account; a
         query with no result gives an empty list and costs nothing.
 
         Args:
@@ -571,7 +571,7 @@ class TikdataapiToolSpec(BaseToolSpec):
         Each entry is a short sound: id, title, author, album, duration, cover,
         whether it is an original sound, and the number of videos that use it
         when TikTok gives it. For the full sound use get_music, for its videos
-        get_music_videos. Costs 1 credit per sound; a query with no result gives
+        get_music_videos. Costs 0.25 credit per sound; a query with no result gives
         an empty list and costs nothing.
 
         Args:
@@ -589,7 +589,7 @@ class TikdataapiToolSpec(BaseToolSpec):
 
         Each entry is a room: room id, title, viewers now, start time, cover and
         the account that hosts it. No stream addresses. Results change fast; the
-        cache window is 1 minute. Costs 1 credit per room; a query with no
+        cache window is 1 minute. Costs 0.25 credit per room; a query with no
         result gives an empty list and costs nothing.
 
         Args:
@@ -608,7 +608,7 @@ class TikdataapiToolSpec(BaseToolSpec):
         hashtags of those videos: result_videos is how many of them use the
         hashtag, result_plays the sum of their plays. These are not the totals
         of TikTok: for the total views and videos of a hashtag use get_hashtag.
-        No next page. Costs 1 credit per hashtag; a query with no result gives
+        No next page. Costs 0.25 credit per hashtag; a query with no result gives
         an empty list and costs nothing.
 
         Args:

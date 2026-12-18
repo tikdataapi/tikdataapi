@@ -3,8 +3,8 @@ info:
   title: tikdataapi.com API
   version: 0.1.0
   description: |
-    Read-only TikTok data API for public data. One credit is one profile, one video, one comment, one
-    hashtag, one sound, one live room, one live state or one transcript returned: in video search one video, in account search and in a follower or following list one profile, in sound search one sound, in live search one live room, in the playlists of an account one playlist. Empty results and failed requests cost nothing. Every response carries
+    Read-only TikTok data API for public data. A single object costs 1 credit: one profile, one video (by
+    id, or each one of a batch), one hashtag, one sound, one live state or one transcript returned. Each item of a list costs 0.25 credit: each video of an account, a hashtag, a sound, a playlist, reposts, related or trending videos and video search, each comment and reply, each profile of account search and of a follower or following list, each playlist of an account, each sound of sound search, each live room of live search and each hashtag of hashtag search. Empty results and failed requests cost nothing. Every response carries
     `credits_charged`, `balance_remaining`, `cache` and `request_id`. Every object carries `collected_at`:
     the time we read it from TikTok.
 
@@ -421,8 +421,8 @@ components:
       required: [items, credits_charged, balance_remaining, cache, request_id]
       properties:
         items: { type: integer, description: Objects returned. }
-        credits_charged: { type: number, example: 16 }
-        balance_remaining: { type: number, example: 79984 }
+        credits_charged: { type: number, example: 4 }
+        balance_remaining: { type: number, example: 79996 }
         cache: { type: string, enum: [miss, hit, bypass], description: "`miss`: read from TikTok, normal price. `hit`: from cache, half price. `bypass`: `fresh=true` skipped a cached copy, 2x. A page that has cached and new items is `miss` (or `bypass`), and each item costs the price of its own source; `hit` means all of it came from cache." }
         request_id: { type: string, format: uuid }
         next_cursor: { type: string }
@@ -930,7 +930,7 @@ paths:
       description: |
         The newest videos of up to 20 accounts in one call, by username or sec_uid: `count` videos for each
         account (1 to 16, default 3). Pinned videos first, then newest first, as on `/v1/users/{user}/videos`.
-        1 credit per video returned. An account with no public videos, or a private one, is an entry with an
+        0.25 credit per video returned. An account with no public videos, or a private one, is an entry with an
         empty `videos` list and costs nothing. An account that could not be read is in `errors` and costs
         nothing. Duplicates are folded. Results in input order.
         The `next_cursor` of an entry continues that list on `/v1/users/{user}/videos`.
@@ -989,7 +989,7 @@ paths:
       tags: [users]
       summary: Videos of an account
       description: |
-        Pinned videos first, then newest first. 1 credit per video. `user` is a username or a sec_uid; a
+        Pinned videos first, then newest first. 0.25 credit per video. `user` is a username or a sec_uid; a
         username is changed to the sec_uid through the profile, free. A private account gives an empty list,
         free.
       parameters:
@@ -1015,7 +1015,7 @@ paths:
       tags: [users]
       summary: Followers of an account
       description: |
-        The accounts that follow an account, newest first, as TikTok gives them. 1 credit per profile. Each
+        The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile. Each
         entry is a profile with its counts; these counts may be rounded, `/v1/users/{user}` gives the exact
         ones. `user` is a username or a sec_uid; a username is changed to the sec_uid through the profile,
         free. An empty list is free.
@@ -1044,7 +1044,7 @@ paths:
       tags: [users]
       summary: Accounts an account follows
       description: |
-        The accounts that an account follows, newest first, as TikTok gives them. 1 credit per profile. Each
+        The accounts that an account follows, newest first, as TikTok gives them. 0.25 credit per profile. Each
         entry is a profile with its counts; these counts may be rounded, `/v1/users/{user}` gives the exact
         ones. `user` is a username or a sec_uid; a username is changed to the sec_uid through the profile,
         free. An empty list is free.
@@ -1073,7 +1073,7 @@ paths:
       tags: [users]
       summary: Reposts of an account
       description: |
-        The videos that an account reposted, in the order of TikTok. 1 credit per video. `user` is a username
+        The videos that an account reposted, in the order of TikTok. 0.25 credit per video. `user` is a username
         or a sec_uid; a username is changed to the sec_uid through the profile, free. A private account, or an
         account with no repost, gives an empty list, free.
         New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -1100,7 +1100,7 @@ paths:
       tags: [users]
       summary: Playlists of an account
       description: |
-        The playlists that an account made, in the order of its profile. 1 credit per playlist. Read the videos
+        The playlists that an account made, in the order of its profile. 0.25 credit per playlist. Read the videos
         of a playlist with `/v1/playlists/{id}/videos`. `user` is a username or a sec_uid; a username is changed
         to the sec_uid through the profile, free. An account with no playlist, or a private one, gives an empty
         list, free.
@@ -1186,7 +1186,7 @@ paths:
       summary: Comments of many videos, batch
       description: |
         The comments of up to 20 videos in one call, by video id: `count` comments for each video (1 to 50,
-        default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 1 credit per comment returned.
+        default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 0.25 credit per comment returned.
         A video with no comments, or with comments turned off, is an entry with an empty `comments` list and
         costs nothing. A video that could not be read is in `errors` and costs nothing. Duplicates are folded.
         Results in input order. The `next_cursor` of an entry continues that list on `/v1/videos/{id}/comments`.
@@ -1246,7 +1246,7 @@ paths:
       tags: [videos]
       summary: Related videos
       description: |
-        The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 1 credit per
+        The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 0.25 credit per
         video. One page of at most 16 videos and no next page: there is no `cursor`, and the answer never has
         a `next_cursor`.
         New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -1308,7 +1308,7 @@ paths:
       tags: [videos]
       summary: Comments of a video
       description: |
-        1 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the comments
+        0.25 credit per comment, in the order of TikTok (pinned first, then the most relevant). Only the comments
         of the video; their replies are at `/v1/videos/{id}/comments/{comment_id}/replies`. A video with
         comments turned off gives an empty list, free.
       parameters:
@@ -1333,7 +1333,7 @@ paths:
       operationId: getCommentReplies
       tags: [videos]
       summary: Replies to a comment
-      description: 1 credit per reply, oldest first, as TikTok shows them under the comment.
+      description: 0.25 credit per reply, oldest first, as TikTok shows them under the comment.
       parameters:
         - { name: id, in: path, required: true, schema: { type: string, pattern: "^[0-9]{1,20}$" }, description: The video id. }
         - { name: comment_id, in: path, required: true, schema: { type: string, pattern: "^[0-9]{1,20}$" } }
@@ -1379,7 +1379,7 @@ paths:
       tags: [hashtags]
       summary: Videos of a hashtag
       description: |
-        1 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
+        0.25 credit per video, in the order of TikTok for the hashtag page (popular videos, not newest first).
         The hashtag is changed to its id through the hashtag lookup, free.
       parameters:
         - { name: name, in: path, required: true, schema: { type: string }, example: fyp }
@@ -1405,7 +1405,7 @@ paths:
       summary: Search videos
       description: |
         The videos that the general search of TikTok (the "Top" tab) finds for a query, in the order of
-        TikTok. 1 credit per video. A query with no result gives an empty list, free.
+        TikTok. 0.25 credit per video. A query with no result gives an empty list, free.
         Videos only: for accounts, use `/v1/search/users`; for sounds, `/v1/search/music`; for live rooms,
         `/v1/search/live`; for hashtags, `/v1/search/hashtags`. None of the filters or the sorting of the
         Videos tab of search (TikTok ignores them for a logged-out visitor).
@@ -1440,7 +1440,7 @@ paths:
       summary: Search accounts
       description: |
         The accounts that the account search of TikTok (the "Users" tab of search) finds for a query, in the
-        order of TikTok. 1 credit per account. A query with no result gives an empty list, free.
+        order of TikTok. 0.25 credit per account. A query with no result gives an empty list, free.
         Each entry is a short profile (`UserSummary`), what the account search of TikTok sends:
         `followers` is rounded, and there is no following count, video count or private flag. For the
         full, exact profile, read `/v1/users/{user}`, or `/v1/users/batch` for up to 100 accounts in one
@@ -1483,7 +1483,7 @@ paths:
       summary: Search sounds
       description: |
         The sounds that the sound search of TikTok (the "Sounds" tab of search) finds for a query, in the
-        order of TikTok. 1 credit per sound. A query with no result gives an empty list, free.
+        order of TikTok. 0.25 credit per sound. A query with no result gives an empty list, free.
         Each entry is a short sound (`MusicSummary`). For the full sound, read `/v1/music/{id}`; for the
         videos that use it, `/v1/music/{id}/videos`.
         New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -1526,7 +1526,7 @@ paths:
         and ranks the hashtags of those videos: by the number of those videos that use the hashtag, then by
         the sum of their plays. The counts are of those videos only, not the totals of TikTok; for those,
         read `/v1/hashtags/{name}`. There is no next page.
-        1 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
+        0.25 credit per hashtag. A query with no result gives an empty list, free. The answer is cached for
         5 minutes, apart from the cache of `/v1/search/videos`.
         New on 2026-12-03.
       parameters:
@@ -1561,7 +1561,7 @@ paths:
       summary: Search live rooms
       description: |
         The live rooms that the live search of TikTok (the "LIVE" tab of search) finds for a query, in the
-        order of TikTok. 1 credit per room. A query with no result gives an empty list, free. Live search
+        order of TikTok. 0.25 credit per room. A query with no result gives an empty list, free. Live search
         often finds few rooms. No stream addresses. The answer is cached for 1 minute: the number of viewers
         changes fast.
         New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -1624,7 +1624,7 @@ paths:
       summary: Videos of a sound
       description: |
         The videos that use a sound, in the order of the sound page of TikTok (popular videos, not newest
-        first). 1 credit per video. A sound with no public video gives an empty list, free.
+        first). 0.25 credit per video. A sound with no public video gives an empty list, free.
         New on 2026-12-03; its limits at TikTok are not measured yet.
       parameters:
         - { name: id, in: path, required: true, schema: { type: string, pattern: "^[0-9]{1,25}$" }, example: "6696419263248336898" }
@@ -1649,7 +1649,7 @@ paths:
       tags: [playlists]
       summary: Videos of a playlist
       description: |
-        The videos of a playlist, in the order of the playlist. 1 credit per video. The id is the `id` of an
+        The videos of a playlist, in the order of the playlist. 0.25 credit per video. The id is the `id` of an
         entry of `/v1/users/{user}/playlists`, or the number at the end of the address of the playlist. An
         empty playlist gives an empty list, free.
         New on 2026-12-03; its limits at TikTok are not measured yet.
@@ -1676,8 +1676,8 @@ paths:
       tags: [videos]
       summary: Trending videos
       description: |
-        The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 1 credit
-        per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of about 16 with
+        The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 0.25
+        credit per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of about 16 with
         no position, so one call reads as many batches as `count` needs and drops repeated videos. The answer is
         cached for 2 minutes; a call after that gives a new set, which can repeat videos of an earlier one.
         New on 2026-12-03; its limits at TikTok are not measured yet.

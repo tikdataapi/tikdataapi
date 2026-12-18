@@ -102,7 +102,7 @@ def sync_detailed(
 ) -> Response[Error | VideoPage]:
     """Related videos
 
-     The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 1 credit per
+     The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 0.25 credit per
     video. One page of at most 16 videos and no next page: there is no `cursor`, and the answer never
     has
     a `next_cursor`.
@@ -143,7 +143,7 @@ def sync(
 ) -> Error | VideoPage | None:
     """Related videos
 
-     The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 1 credit per
+     The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 0.25 credit per
     video. One page of at most 16 videos and no next page: there is no `cursor`, and the answer never
     has
     a `next_cursor`.
@@ -179,7 +179,7 @@ async def asyncio_detailed(
 ) -> Response[Error | VideoPage]:
     """Related videos
 
-     The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 1 credit per
+     The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 0.25 credit per
     video. One page of at most 16 videos and no next page: there is no `cursor`, and the answer never
     has
     a `next_cursor`.
@@ -218,7 +218,7 @@ async def asyncio(
 ) -> Error | VideoPage | None:
     """Related videos
 
-     The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 1 credit per
+     The videos that TikTok shows next to a video ("You may like"), in the order of TikTok. 0.25 credit per
     video. One page of at most 16 videos and no next page: there is no `cursor`, and the answer never
     has
     a `next_cursor`.

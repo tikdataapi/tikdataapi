@@ -102,7 +102,7 @@ def sync_detailed(
     """Comments of many videos, batch
 
      The comments of up to 20 videos in one call, by video id: `count` comments for each video (1 to 50,
-    default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 1 credit per comment
+    default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 0.25 credit per comment
     returned.
     A video with no comments, or with comments turned off, is an entry with an empty `comments` list and
     costs nothing. A video that could not be read is in `errors` and costs nothing. Duplicates are
@@ -150,7 +150,7 @@ def sync(
     """Comments of many videos, batch
 
      The comments of up to 20 videos in one call, by video id: `count` comments for each video (1 to 50,
-    default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 1 credit per comment
+    default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 0.25 credit per comment
     returned.
     A video with no comments, or with comments turned off, is an entry with an empty `comments` list and
     costs nothing. A video that could not be read is in `errors` and costs nothing. Duplicates are
@@ -193,7 +193,7 @@ async def asyncio_detailed(
     """Comments of many videos, batch
 
      The comments of up to 20 videos in one call, by video id: `count` comments for each video (1 to 50,
-    default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 1 credit per comment
+    default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 0.25 credit per comment
     returned.
     A video with no comments, or with comments turned off, is an entry with an empty `comments` list and
     costs nothing. A video that could not be read is in `errors` and costs nothing. Duplicates are
@@ -239,7 +239,7 @@ async def asyncio(
     """Comments of many videos, batch
 
      The comments of up to 20 videos in one call, by video id: `count` comments for each video (1 to 50,
-    default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 1 credit per comment
+    default 20), in the order of TikTok, as on `/v1/videos/{id}/comments`. 0.25 credit per comment
     returned.
     A video with no comments, or with comments turned off, is an entry with an empty `comments` list and
     costs nothing. A video that could not be read is in `errors` and costs nothing. Duplicates are

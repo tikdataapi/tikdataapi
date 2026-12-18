@@ -108,7 +108,7 @@ def sync_detailed(
 ) -> Response[Error | PlaylistPage]:
     """Playlists of an account
 
-     The playlists that an account made, in the order of its profile. 1 credit per playlist. Read the
+     The playlists that an account made, in the order of its profile. 0.25 credit per playlist. Read the
     videos
     of a playlist with `/v1/playlists/{id}/videos`. `user` is a username or a sec_uid; a username is
     changed
@@ -155,7 +155,7 @@ def sync(
 ) -> Error | PlaylistPage | None:
     """Playlists of an account
 
-     The playlists that an account made, in the order of its profile. 1 credit per playlist. Read the
+     The playlists that an account made, in the order of its profile. 0.25 credit per playlist. Read the
     videos
     of a playlist with `/v1/playlists/{id}/videos`. `user` is a username or a sec_uid; a username is
     changed
@@ -197,7 +197,7 @@ async def asyncio_detailed(
 ) -> Response[Error | PlaylistPage]:
     """Playlists of an account
 
-     The playlists that an account made, in the order of its profile. 1 credit per playlist. Read the
+     The playlists that an account made, in the order of its profile. 0.25 credit per playlist. Read the
     videos
     of a playlist with `/v1/playlists/{id}/videos`. `user` is a username or a sec_uid; a username is
     changed
@@ -242,7 +242,7 @@ async def asyncio(
 ) -> Error | PlaylistPage | None:
     """Playlists of an account
 
-     The playlists that an account made, in the order of its profile. 1 credit per playlist. Read the
+     The playlists that an account made, in the order of its profile. 0.25 credit per playlist. Read the
     videos
     of a playlist with `/v1/playlists/{id}/videos`. `user` is a username or a sec_uid; a username is
     changed
