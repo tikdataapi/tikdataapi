@@ -705,6 +705,77 @@ export type VideoCommentsBatch = BatchMeta & {
 };
 
 /**
+ * A report. Other fields in the body are ignored.
+ */
+export type FeedbackInput = {
+    /**
+     * `bug`: a call failed or gave wrong data. `idea`: a suggestion. `missing_capability`: data or an
+     * option you needed that the API does not have.
+     *
+     */
+    kind: 'bug' | 'idea' | 'missing_capability';
+    /**
+     * What happened or what is missing, 1 to 4000 characters after trimming.
+     */
+    message: string;
+    /**
+     * The endpoint or MCP tool concerned.
+     */
+    endpoint?: string;
+    /**
+     * The `request_id` of the call that failed.
+     */
+    request_id?: string;
+};
+
+export type Feedback = {
+    id: string;
+    kind: 'bug' | 'idea' | 'missing_capability';
+    /**
+     * `new`: not read yet. `triaged`: read, planned or in work. `shipped`: fixed or built. `declined`:
+     * will not be done; `note` says why.
+     *
+     */
+    status: 'new' | 'triaged' | 'shipped' | 'declined';
+    message: string;
+    endpoint: string | null;
+    /**
+     * The `request_id` you sent with the report.
+     */
+    request_id: string | null;
+    /**
+     * The answer of the team
+     */
+    note: string | null;
+    created_at: string;
+    updated_at: string;
+};
+
+export type FeedbackCreated = {
+    data: {
+        id: string;
+        kind: 'bug' | 'idea' | 'missing_capability';
+        status: 'new';
+        created_at: string;
+    };
+    request_id: string;
+};
+
+export type FeedbackResponse = {
+    data: Feedback;
+    request_id: string;
+};
+
+export type FeedbackList = {
+    data: Array<Feedback>;
+    /**
+     * The id of the last report of this page. Absent on the last page.
+     */
+    next_cursor?: string;
+    request_id: string;
+};
+
+/**
  * On each `not_found`, and only there: why the object is not there. `nonexistent`: no such account,
  * video, comment, hashtag or sound, or it was deleted; TikTok does not tell those two apart. `banned`: TikTok
  * banned the account. `private`: a video that only some accounts may see. `removed`: TikTok removed
@@ -929,6 +1000,135 @@ export type CreateCheckoutResponses = {
 };
 
 export type CreateCheckoutResponse = CreateCheckoutResponses[keyof CreateCheckoutResponses];
+
+export type ListFeedbackData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Only the reports in this status.
+         */
+        status?: 'new' | 'triaged' | 'shipped' | 'declined';
+        /**
+         * Reports on this page, 1 to 100.
+         */
+        limit?: number;
+        /**
+         * `next_cursor` of the previous page: the id of its last report.
+         */
+        cursor?: string;
+    };
+    url: '/v1/feedback';
+};
+
+export type ListFeedbackErrors = {
+    /**
+     * The request itself is wrong: a bad parameter, cursor or body. Free.
+     */
+    400: Error;
+    /**
+     * Missing or invalid key. Free.
+     */
+    401: Error;
+    /**
+     * Per-account rate limit. Free. Retry after `Retry-After` seconds.
+     */
+    429: Error;
+    /**
+     * A fault on our side. Free. Quote `request_id` if it persists.
+     */
+    500: Error;
+};
+
+export type ListFeedbackError = ListFeedbackErrors[keyof ListFeedbackErrors];
+
+export type ListFeedbackResponses = {
+    /**
+     * OK
+     */
+    200: FeedbackList;
+};
+
+export type ListFeedbackResponse = ListFeedbackResponses[keyof ListFeedbackResponses];
+
+export type SendFeedbackData = {
+    body: FeedbackInput;
+    path?: never;
+    query?: never;
+    url: '/v1/feedback';
+};
+
+export type SendFeedbackErrors = {
+    /**
+     * The request itself is wrong: a bad parameter, cursor or body. Free.
+     */
+    400: Error;
+    /**
+     * Missing or invalid key. Free.
+     */
+    401: Error;
+    /**
+     * Per-account rate limit. Free. Retry after `Retry-After` seconds.
+     */
+    429: Error;
+    /**
+     * A fault on our side. Free. Quote `request_id` if it persists.
+     */
+    500: Error;
+};
+
+export type SendFeedbackError = SendFeedbackErrors[keyof SendFeedbackErrors];
+
+export type SendFeedbackResponses = {
+    /**
+     * The report is stored. Keep `data.id` to check its status.
+     */
+    201: FeedbackCreated;
+};
+
+export type SendFeedbackResponse = SendFeedbackResponses[keyof SendFeedbackResponses];
+
+export type GetFeedbackData = {
+    body?: never;
+    path: {
+        /**
+         * The id from `sendFeedback` or `listFeedback`.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/v1/feedback/{id}';
+};
+
+export type GetFeedbackErrors = {
+    /**
+     * Missing or invalid key. Free.
+     */
+    401: Error;
+    /**
+     * No such object, or TikTok does not show it. Free.
+     */
+    404: Error;
+    /**
+     * Per-account rate limit. Free. Retry after `Retry-After` seconds.
+     */
+    429: Error;
+    /**
+     * A fault on our side. Free. Quote `request_id` if it persists.
+     */
+    500: Error;
+};
+
+export type GetFeedbackError = GetFeedbackErrors[keyof GetFeedbackErrors];
+
+export type GetFeedbackResponses = {
+    /**
+     * OK
+     */
+    200: FeedbackResponse;
+};
+
+export type GetFeedbackResponse = GetFeedbackResponses[keyof GetFeedbackResponses];
 
 export type GetUsersData = {
     body: {

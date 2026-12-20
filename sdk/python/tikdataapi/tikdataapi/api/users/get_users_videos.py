@@ -104,7 +104,8 @@ def sync_detailed(
      The newest videos of up to 20 accounts in one call, by username or sec_uid: `count` videos for each
     account (1 to 16, default 3). Pinned videos first, then newest first, as on
     `/v1/users/{user}/videos`.
-    0.25 credit per video returned. An account with no public videos, or a private one, is an entry with an
+    0.25 credit per video returned. An account with no public videos, or a private one, is an entry with
+    an
     empty `videos` list and costs nothing. An account that could not be read is in `errors` and costs
     nothing. Duplicates are folded. Results in input order.
     The `next_cursor` of an entry continues that list on `/v1/users/{user}/videos`.
@@ -148,7 +149,8 @@ def sync(
      The newest videos of up to 20 accounts in one call, by username or sec_uid: `count` videos for each
     account (1 to 16, default 3). Pinned videos first, then newest first, as on
     `/v1/users/{user}/videos`.
-    0.25 credit per video returned. An account with no public videos, or a private one, is an entry with an
+    0.25 credit per video returned. An account with no public videos, or a private one, is an entry with
+    an
     empty `videos` list and costs nothing. An account that could not be read is in `errors` and costs
     nothing. Duplicates are folded. Results in input order.
     The `next_cursor` of an entry continues that list on `/v1/users/{user}/videos`.
@@ -187,7 +189,8 @@ async def asyncio_detailed(
      The newest videos of up to 20 accounts in one call, by username or sec_uid: `count` videos for each
     account (1 to 16, default 3). Pinned videos first, then newest first, as on
     `/v1/users/{user}/videos`.
-    0.25 credit per video returned. An account with no public videos, or a private one, is an entry with an
+    0.25 credit per video returned. An account with no public videos, or a private one, is an entry with
+    an
     empty `videos` list and costs nothing. An account that could not be read is in `errors` and costs
     nothing. Duplicates are folded. Results in input order.
     The `next_cursor` of an entry continues that list on `/v1/users/{user}/videos`.
@@ -229,7 +232,8 @@ async def asyncio(
      The newest videos of up to 20 accounts in one call, by username or sec_uid: `count` videos for each
     account (1 to 16, default 3). Pinned videos first, then newest first, as on
     `/v1/users/{user}/videos`.
-    0.25 credit per video returned. An account with no public videos, or a private one, is an entry with an
+    0.25 credit per video returned. An account with no public videos, or a private one, is an entry with
+    an
     empty `videos` list and costs nothing. An account that could not be read is in `errors` and costs
     nothing. Duplicates are folded. Results in input order.
     The `next_cursor` of an entry continues that list on `/v1/users/{user}/videos`.

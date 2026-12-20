@@ -13,6 +13,17 @@ from .create_checkout_response_200 import CreateCheckoutResponse200
 from .error import Error
 from .error_body import ErrorBody
 from .error_body_code import ErrorBodyCode
+from .feedback import Feedback
+from .feedback_created import FeedbackCreated
+from .feedback_created_data import FeedbackCreatedData
+from .feedback_created_data_kind import FeedbackCreatedDataKind
+from .feedback_created_data_status import FeedbackCreatedDataStatus
+from .feedback_input import FeedbackInput
+from .feedback_input_kind import FeedbackInputKind
+from .feedback_kind import FeedbackKind
+from .feedback_list import FeedbackList
+from .feedback_response import FeedbackResponse
+from .feedback_status import FeedbackStatus
 from .get_me_response_200 import GetMeResponse200
 from .get_users_body import GetUsersBody
 from .get_users_videos_body import GetUsersVideosBody
@@ -22,6 +33,7 @@ from .hashtag import Hashtag
 from .hashtag_response import HashtagResponse
 from .hashtag_summary import HashtagSummary
 from .hashtag_summary_page import HashtagSummaryPage
+from .list_feedback_status import ListFeedbackStatus
 from .list_packs_response_200 import ListPacksResponse200
 from .list_packs_response_200_data_item import ListPacksResponse200DataItem
 from .list_packs_response_200_rate_limits_item import ListPacksResponse200RateLimitsItem
@@ -74,6 +86,17 @@ __all__ = (
     "Error",
     "ErrorBody",
     "ErrorBodyCode",
+    "Feedback",
+    "FeedbackCreated",
+    "FeedbackCreatedData",
+    "FeedbackCreatedDataKind",
+    "FeedbackCreatedDataStatus",
+    "FeedbackInput",
+    "FeedbackInputKind",
+    "FeedbackKind",
+    "FeedbackList",
+    "FeedbackResponse",
+    "FeedbackStatus",
     "GetMeResponse200",
     "GetUsersBody",
     "GetUsersVideosBody",
@@ -83,6 +106,7 @@ __all__ = (
     "HashtagResponse",
     "HashtagSummary",
     "HashtagSummaryPage",
+    "ListFeedbackStatus",
     "ListPacksResponse200",
     "ListPacksResponse200DataItem",
     "ListPacksResponse200RateLimitsItem",

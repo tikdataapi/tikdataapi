@@ -22,8 +22,8 @@ class HashtagResponse:
     """
     Attributes:
         items (int): Objects returned.
-        credits_charged (float):  Example: 16.
-        balance_remaining (float):  Example: 79984.
+        credits_charged (float):  Example: 4.
+        balance_remaining (float):  Example: 79996.
         cache (MetaCache): `miss`: read from TikTok, normal price. `hit`: from cache, half price. `bypass`: `fresh=true`
             skipped a cached copy, 2x. A page that has cached and new items is `miss` (or `bypass`), and each item costs the
             price of its own source; `hit` means all of it came from cache.

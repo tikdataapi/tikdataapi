@@ -92,10 +92,9 @@ def sync_detailed(
 ) -> Response[Error | VideoPage]:
     """Trending videos
 
-     The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 1
-    credit
-    per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of about 16
-    with
+     The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 0.25
+    credit per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of
+    about 16 with
     no position, so one call reads as many batches as `count` needs and drops repeated videos. The
     answer is
     cached for 2 minutes; a call after that gives a new set, which can repeat videos of an earlier one.
@@ -133,10 +132,9 @@ def sync(
 ) -> Error | VideoPage | None:
     """Trending videos
 
-     The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 1
-    credit
-    per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of about 16
-    with
+     The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 0.25
+    credit per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of
+    about 16 with
     no position, so one call reads as many batches as `count` needs and drops repeated videos. The
     answer is
     cached for 2 minutes; a call after that gives a new set, which can repeat videos of an earlier one.
@@ -169,10 +167,9 @@ async def asyncio_detailed(
 ) -> Response[Error | VideoPage]:
     """Trending videos
 
-     The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 1
-    credit
-    per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of about 16
-    with
+     The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 0.25
+    credit per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of
+    about 16 with
     no position, so one call reads as many batches as `count` needs and drops repeated videos. The
     answer is
     cached for 2 minutes; a call after that gives a new set, which can repeat videos of an earlier one.
@@ -208,10 +205,9 @@ async def asyncio(
 ) -> Error | VideoPage | None:
     """Trending videos
 
-     The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 1
-    credit
-    per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of about 16
-    with
+     The videos of the explore feed that TikTok shows a logged-out visitor, in the order of TikTok. 0.25
+    credit per video. There is no `cursor` and no `next_cursor`: TikTok gives the feed in batches of
+    about 16 with
     no position, so one call reads as many batches as `count` needs and drops repeated videos. The
     answer is
     cached for 2 minutes; a call after that gives a new set, which can repeat videos of an earlier one.

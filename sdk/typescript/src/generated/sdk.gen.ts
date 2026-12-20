@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
-import type { CreateCheckoutData, CreateCheckoutErrors, CreateCheckoutResponses, GetCommentRepliesData, GetCommentRepliesErrors, GetCommentRepliesResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetHashtagData, GetHashtagErrors, GetHashtagResponses, GetHashtagVideosData, GetHashtagVideosErrors, GetHashtagVideosResponses, GetMeData, GetMeErrors, GetMeResponses, GetMusicData, GetMusicErrors, GetMusicResponses, GetMusicVideosData, GetMusicVideosErrors, GetMusicVideosResponses, GetPlaylistVideosData, GetPlaylistVideosErrors, GetPlaylistVideosResponses, GetRelatedVideosData, GetRelatedVideosErrors, GetRelatedVideosResponses, GetTrendingVideosData, GetTrendingVideosErrors, GetTrendingVideosResponses, GetUserData, GetUserErrors, GetUserFollowersData, GetUserFollowersErrors, GetUserFollowersResponses, GetUserFollowingData, GetUserFollowingErrors, GetUserFollowingResponses, GetUserLiveData, GetUserLiveErrors, GetUserLiveResponses, GetUserPlaylistsData, GetUserPlaylistsErrors, GetUserPlaylistsResponses, GetUserRepostsData, GetUserRepostsErrors, GetUserRepostsResponses, GetUserResponses, GetUsersData, GetUsersErrors, GetUsersResponses, GetUsersVideosData, GetUsersVideosErrors, GetUsersVideosResponses, GetUserVideosData, GetUserVideosErrors, GetUserVideosResponses, GetVideoData, GetVideoErrors, GetVideoResponses, GetVideosCommentsData, GetVideosCommentsErrors, GetVideosCommentsResponses, GetVideosData, GetVideosErrors, GetVideosResponses, GetVideoTranscriptData, GetVideoTranscriptErrors, GetVideoTranscriptResponses, ListPacksData, ListPacksErrors, ListPacksResponses, SearchHashtagsData, SearchHashtagsErrors, SearchHashtagsResponses, SearchLiveData, SearchLiveErrors, SearchLiveResponses, SearchMusicData, SearchMusicErrors, SearchMusicResponses, SearchUsersData, SearchUsersErrors, SearchUsersResponses, SearchVideosData, SearchVideosErrors, SearchVideosResponses } from './types.gen.js';
+import type { CreateCheckoutData, CreateCheckoutErrors, CreateCheckoutResponses, GetCommentRepliesData, GetCommentRepliesErrors, GetCommentRepliesResponses, GetCommentsData, GetCommentsErrors, GetCommentsResponses, GetFeedbackData, GetFeedbackErrors, GetFeedbackResponses, GetHashtagData, GetHashtagErrors, GetHashtagResponses, GetHashtagVideosData, GetHashtagVideosErrors, GetHashtagVideosResponses, GetMeData, GetMeErrors, GetMeResponses, GetMusicData, GetMusicErrors, GetMusicResponses, GetMusicVideosData, GetMusicVideosErrors, GetMusicVideosResponses, GetPlaylistVideosData, GetPlaylistVideosErrors, GetPlaylistVideosResponses, GetRelatedVideosData, GetRelatedVideosErrors, GetRelatedVideosResponses, GetTrendingVideosData, GetTrendingVideosErrors, GetTrendingVideosResponses, GetUserData, GetUserErrors, GetUserFollowersData, GetUserFollowersErrors, GetUserFollowersResponses, GetUserFollowingData, GetUserFollowingErrors, GetUserFollowingResponses, GetUserLiveData, GetUserLiveErrors, GetUserLiveResponses, GetUserPlaylistsData, GetUserPlaylistsErrors, GetUserPlaylistsResponses, GetUserRepostsData, GetUserRepostsErrors, GetUserRepostsResponses, GetUserResponses, GetUsersData, GetUsersErrors, GetUsersResponses, GetUsersVideosData, GetUsersVideosErrors, GetUsersVideosResponses, GetUserVideosData, GetUserVideosErrors, GetUserVideosResponses, GetVideoData, GetVideoErrors, GetVideoResponses, GetVideosCommentsData, GetVideosCommentsErrors, GetVideosCommentsResponses, GetVideosData, GetVideosErrors, GetVideosResponses, GetVideoTranscriptData, GetVideoTranscriptErrors, GetVideoTranscriptResponses, ListFeedbackData, ListFeedbackErrors, ListFeedbackResponses, ListPacksData, ListPacksErrors, ListPacksResponses, SearchHashtagsData, SearchHashtagsErrors, SearchHashtagsResponses, SearchLiveData, SearchLiveErrors, SearchLiveResponses, SearchMusicData, SearchMusicErrors, SearchMusicResponses, SearchUsersData, SearchUsersErrors, SearchUsersResponses, SearchVideosData, SearchVideosErrors, SearchVideosResponses, SendFeedbackData, SendFeedbackErrors, SendFeedbackResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -53,6 +53,51 @@ export const createCheckout = <ThrowOnError extends boolean = false>(options: Op
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * Your reports
+ *
+ * The reports of the account, from all of its keys, newest first, with their status and the note of the
+ * team. Free, never charged; 10 requests a minute together with the other feedback operations.
+ *
+ */
+export const listFeedback = <ThrowOnError extends boolean = false>(options?: Options<ListFeedbackData, ThrowOnError>): RequestResult<ListFeedbackResponses, ListFeedbackErrors, ThrowOnError> => (options?.client ?? client).get<ListFeedbackResponses, ListFeedbackErrors, ThrowOnError>({
+    security: [{ name: 'x-api-key', type: 'apiKey' }, { scheme: 'bearer', type: 'http' }],
+    url: '/v1/feedback',
+    ...options
+});
+
+/**
+ * Report a bug, an idea or a missing capability
+ *
+ * Files a report that the team reads. Free, never charged, and it works at a zero balance. Send one
+ * report per problem, with the `request_id` of the call that failed. The three feedback operations
+ * together allow 10 requests a minute per account, and an account can file 50 reports a UTC day.
+ * The MCP server offers the same as the tool `send_feedback`.
+ *
+ */
+export const sendFeedback = <ThrowOnError extends boolean = false>(options: Options<SendFeedbackData, ThrowOnError>): RequestResult<SendFeedbackResponses, SendFeedbackErrors, ThrowOnError> => (options.client ?? client).post<SendFeedbackResponses, SendFeedbackErrors, ThrowOnError>({
+    security: [{ name: 'x-api-key', type: 'apiKey' }, { scheme: 'bearer', type: 'http' }],
+    url: '/v1/feedback',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Status of a report
+ *
+ * One report of the account: its status and the note of the team. Free, never charged; 10 requests a
+ * minute together with the other feedback operations.
+ *
+ */
+export const getFeedback = <ThrowOnError extends boolean = false>(options: Options<GetFeedbackData, ThrowOnError>): RequestResult<GetFeedbackResponses, GetFeedbackErrors, ThrowOnError> => (options.client ?? client).get<GetFeedbackResponses, GetFeedbackErrors, ThrowOnError>({
+    security: [{ name: 'x-api-key', type: 'apiKey' }, { scheme: 'bearer', type: 'http' }],
+    url: '/v1/feedback/{id}',
+    ...options
 });
 
 /**

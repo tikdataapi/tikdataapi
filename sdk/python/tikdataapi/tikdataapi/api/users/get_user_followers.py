@@ -106,7 +106,8 @@ def sync_detailed(
 ) -> Response[Error | UserPage]:
     """Followers of an account
 
-     The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile. Each
+     The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile.
+    Each
     entry is a profile with its counts; these counts may be rounded, `/v1/users/{user}` gives the exact
     ones. `user` is a username or a sec_uid; a username is changed to the sec_uid through the profile,
     free. An empty list is free.
@@ -151,7 +152,8 @@ def sync(
 ) -> Error | UserPage | None:
     """Followers of an account
 
-     The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile. Each
+     The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile.
+    Each
     entry is a profile with its counts; these counts may be rounded, `/v1/users/{user}` gives the exact
     ones. `user` is a username or a sec_uid; a username is changed to the sec_uid through the profile,
     free. An empty list is free.
@@ -191,7 +193,8 @@ async def asyncio_detailed(
 ) -> Response[Error | UserPage]:
     """Followers of an account
 
-     The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile. Each
+     The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile.
+    Each
     entry is a profile with its counts; these counts may be rounded, `/v1/users/{user}` gives the exact
     ones. `user` is a username or a sec_uid; a username is changed to the sec_uid through the profile,
     free. An empty list is free.
@@ -234,7 +237,8 @@ async def asyncio(
 ) -> Error | UserPage | None:
     """Followers of an account
 
-     The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile. Each
+     The accounts that follow an account, newest first, as TikTok gives them. 0.25 credit per profile.
+    Each
     entry is a profile with its counts; these counts may be rounded, `/v1/users/{user}` gives the exact
     ones. `user` is a username or a sec_uid; a username is changed to the sec_uid through the profile,
     free. An empty list is free.
