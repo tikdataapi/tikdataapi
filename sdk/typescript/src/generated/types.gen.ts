@@ -2356,6 +2356,12 @@ export type SearchVideosErrors = {
      */
     402: Error;
     /**
+     * TikTok refuses these search words to our reader (`access_denied`), for example "ai". Free. A retry
+     * gives the same answer: use other words, or read `/v1/hashtags/{name}/videos`.
+     *
+     */
+    403: Error;
+    /**
      * Per-account rate limit. Free. Retry after `Retry-After` seconds.
      */
     429: Error;
@@ -2433,6 +2439,12 @@ export type SearchUsersErrors = {
      * Balance is zero. Buy a pack. Free.
      */
     402: Error;
+    /**
+     * TikTok refuses these search words to our reader (`access_denied`), for example "ai". Free. A retry
+     * gives the same answer: use other words, or read `/v1/hashtags/{name}/videos`.
+     *
+     */
+    403: Error;
     /**
      * Per-account rate limit. Free. Retry after `Retry-After` seconds.
      */
@@ -2512,6 +2524,12 @@ export type SearchMusicErrors = {
      */
     402: Error;
     /**
+     * TikTok refuses these search words to our reader (`access_denied`), for example "ai". Free. A retry
+     * gives the same answer: use other words, or read `/v1/hashtags/{name}/videos`.
+     *
+     */
+    403: Error;
+    /**
      * Per-account rate limit. Free. Retry after `Retry-After` seconds.
      */
     429: Error;
@@ -2573,6 +2591,12 @@ export type SearchHashtagsErrors = {
      * Balance is zero. Buy a pack. Free.
      */
     402: Error;
+    /**
+     * TikTok refuses these search words to our reader (`access_denied`), for example "ai". Free. A retry
+     * gives the same answer: use other words, or read `/v1/hashtags/{name}/videos`.
+     *
+     */
+    403: Error;
     /**
      * Per-account rate limit. Free. Retry after `Retry-After` seconds.
      */
@@ -2650,6 +2674,12 @@ export type SearchLiveErrors = {
      * Balance is zero. Buy a pack. Free.
      */
     402: Error;
+    /**
+     * TikTok refuses these search words to our reader (`access_denied`), for example "ai". Free. A retry
+     * gives the same answer: use other words, or read `/v1/hashtags/{name}/videos`.
+     *
+     */
+    403: Error;
     /**
      * Per-account rate limit. Free. Retry after `Retry-After` seconds.
      */

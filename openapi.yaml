@@ -844,6 +844,16 @@ components:
       content:
         application/json: { schema: { $ref: "#/components/schemas/Error" } }
         application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } }
+    SearchRefused:
+      description: |
+        TikTok refuses these search words to our reader (`access_denied`), for example "ai". Free. A retry
+        gives the same answer: use other words, or read `/v1/hashtags/{name}/videos`.
+      headers:
+        RateLimit: { $ref: "#/components/headers/RateLimit" }
+        RateLimit-Policy: { $ref: "#/components/headers/RateLimitPolicy" }
+      content:
+        application/json: { schema: { $ref: "#/components/schemas/Error" } }
+        application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } }
     Upstream:
       description: Upstream failure, or all our readers are busy. Free. Retry after `Retry-After` seconds.
       headers:
@@ -1583,6 +1593,7 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest", description: "Bad query, count or cursor." }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "402": { $ref: "#/components/responses/PaymentRequired" }
+        "403": { $ref: "#/components/responses/SearchRefused" }
         "429": { $ref: "#/components/responses/TooMany" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/Upstream" }
@@ -1626,6 +1637,7 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest", description: "Bad query, count or cursor." }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "402": { $ref: "#/components/responses/PaymentRequired" }
+        "403": { $ref: "#/components/responses/SearchRefused" }
         "429": { $ref: "#/components/responses/TooMany" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/Upstream" }
@@ -1665,6 +1677,7 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest", description: "Bad query, count or cursor." }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "402": { $ref: "#/components/responses/PaymentRequired" }
+        "403": { $ref: "#/components/responses/SearchRefused" }
         "429": { $ref: "#/components/responses/TooMany" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/Upstream" }
@@ -1704,6 +1717,7 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest", description: "Bad query or count." }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "402": { $ref: "#/components/responses/PaymentRequired" }
+        "403": { $ref: "#/components/responses/SearchRefused" }
         "429": { $ref: "#/components/responses/TooMany" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/Upstream" }
@@ -1742,6 +1756,7 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest", description: "Bad query, count or cursor." }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "402": { $ref: "#/components/responses/PaymentRequired" }
+        "403": { $ref: "#/components/responses/SearchRefused" }
         "429": { $ref: "#/components/responses/TooMany" }
         "500": { $ref: "#/components/responses/ServerError" }
         "503": { $ref: "#/components/responses/Upstream" }
