@@ -8,7 +8,8 @@ info:
     `credits_charged`, `balance_remaining`, `cache` and `request_id`. Every object carries `collected_at`:
     the time we read it from TikTok.
 
-    No TikTok login is used or needed: everything here is what a logged-out visitor of tiktok.com can see.
+    All reads use no TikTok login, except the live search: TikTok gives the live search only to a logged-in visitor,
+    so that read uses a TikTok account of the service. The other data is what a logged-out visitor of tiktok.com can see.
     That includes video search (the general "Top" search of TikTok), account search (the "Users" tab
     of search) and the follower and following lists of an account (`/v1/search/videos`,
     `/v1/search/users`, `/v1/users/{user}/followers`, `/v1/users/{user}/following`, new on 2026-12-02;
@@ -846,8 +847,9 @@ components:
         application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } }
     SearchRefused:
       description: |
-        TikTok refuses these search words to our reader (`access_denied`), for example "ai". Free. A retry
-        gives the same answer: use other words, or read `/v1/hashtags/{name}/videos`.
+        TikTok refuses these search words to our reader (`access_denied`), for example "ai", or the live search
+        has no logged-in browser session. Free. For refused words a retry gives the same answer: use other
+        words, or read `/v1/hashtags/{name}/videos`.
       headers:
         RateLimit: { $ref: "#/components/headers/RateLimit" }
         RateLimit-Policy: { $ref: "#/components/headers/RateLimitPolicy" }
@@ -1731,7 +1733,8 @@ paths:
         order of TikTok. 0.25 credit per room. A query with no result gives an empty list, free. Live search
         often finds few rooms. No stream addresses. The answer is cached for 1 minute: the number of viewers
         changes fast.
-        New on 2026-12-03; its limits at TikTok are not measured yet.
+        This read uses a TikTok login of the service (a service account): TikTok gives the live search only to a
+        logged-in visitor. New on 2026-12-03; its limits at TikTok are not measured yet.
       parameters:
         - name: query
           in: query
